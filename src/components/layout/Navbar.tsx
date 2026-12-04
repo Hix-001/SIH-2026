@@ -15,7 +15,7 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { name: 'Legal Triage', path: '/triage' },
-    { name: 'BNS 2023 Acts', path: '/legal' },
+    { name: 'Constitution & Laws', path: '/legal' },
     { name: 'Architecture & SIH', path: '/about' },
     { name: 'Privacy Guarantee', path: '/privacy' },
   ];
