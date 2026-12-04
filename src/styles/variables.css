@@ -1,32 +1,36 @@
 :root {
-  /* Indian Judiciary Theme Colors */
-  --color-judiciary-deep: #0d1442;
-  --color-judiciary-blue: #1a237e;
-  --color-judiciary-royal: #3949ab;
-  --color-judiciary-accent: #5c6bc0;
-  
+  /* Editorial Institutional Light Theme Tokens */
+  --color-canvas: #faf9f5;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f5f0e8;
+  --color-surface-card: #efe9de;
+
+  --color-ink: #141413;
+  --color-ink-body: #3d3d3a;
+  --color-ink-muted: #6c6a64;
+
+  --color-hairline: #e6dfd8;
+  --color-hairline-soft: #ebe6df;
+
+  --color-judiciary-deep: #0f1c3f;
+  --color-judiciary-blue: #162561;
+  --color-judiciary-royal: #2d3e8f;
+
   --color-justice-red: #c62828;
   --color-justice-red-light: #e53935;
-  --color-justice-red-dark: #8e0000;
-  
-  --color-gold-accent: #f5c842;
-  --color-gold-deep: #d4af37;
-  --color-gold-light: #fbe285;
-  
-  --color-court-parchment: #fdfbf7;
-  --color-court-border: #e2e8f0;
-  
-  /* Gradients */
-  --gradient-hero: linear-gradient(135deg, #0d1442 0%, #1a237e 45%, #c62828 100%);
-  --gradient-primary: linear-gradient(135deg, #1a237e 0%, #3949ab 100%);
-  --gradient-gold: linear-gradient(135deg, #d4af37 0%, #f5c842 100%);
-  --gradient-card: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-  --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(248, 250, 252, 0.7) 100%);
-}
+  --color-justice-red-dark: #9e1c1c;
 
-.dark {
-  --color-court-parchment: #060a24;
-  --color-court-border: #1e293b;
-  --gradient-card: linear-gradient(135deg, #0d1442 0%, #060a24 100%);
-  --gradient-glass: linear-gradient(135deg, rgba(13, 20, 66, 0.85) 0%, rgba(6, 10, 36, 0.7) 100%);
+  --color-gold-accent: #d99b26;
+  --color-gold-deep: #9a6700;
+  --color-gold-light: #f5d76e;
+
+  --color-court-parchment: #faf9f5;
+  --color-court-border: #e6dfd8;
+
+  /* Light Gradients */
+  --gradient-hero: radial-gradient(ellipse 85% 60% at 50% 0%, rgba(212, 175, 55, 0.14) 0%, rgba(238, 242, 255, 0.65) 55%, #faf9f5 100%);
+  --gradient-primary: linear-gradient(135deg, #0f1c3f 0%, #2d3e8f 100%);
+  --gradient-gold: linear-gradient(135deg, #b88214 0%, #d9a326 100%);
+  --gradient-card: linear-gradient(180deg, #ffffff 0%, #faf9f5 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(250, 249, 245, 0.85) 100%);
 }
