@@ -1,19 +1,24 @@
 import React from 'react';
 import { Scale, Users, FileCheck, ShieldAlert } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { STATUTE_KNOWLEDGE_BASE } from '../../utils/constants';
+import { CONSTITUTION_ALL_PARTS } from '../../data/constitutionData';
 
 export const StatsSection: React.FC = () => {
+  const statuteCount = Object.keys(STATUTE_KNOWLEDGE_BASE).length;
+  const partsCount = CONSTITUTION_ALL_PARTS.length;
+
   const stats = [
     {
-      value: '1.4B+',
-      label: 'Target Citizen Reach',
-      subtext: 'Aligned with Article 39A free legal aid',
+      value: `${partsCount} Parts`,
+      label: 'Constitution of India Index',
+      subtext: 'Preamble, Part III Rights & Art. 39A',
       icon: Users
     },
     {
-      value: '4 Core Acts',
-      label: 'BNS, IT Act, CPA & NI 138',
-      subtext: 'With IPC 1860 legacy cross-reference index',
+      value: `${statuteCount} Provisions`,
+      label: 'BNS, BNSS, BSA & Special Acts',
+      subtext: 'Verified IPC / CrPC / IEA cross-index',
       icon: Scale
     },
     {
