@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://nyayasetu.harshjha.me/"><img src="https://img.shields.io/badge/Live_Production-nyayasetu.harshjha.me-00c853?style=for-the-badge&logo=vercel" alt="Live Deployment"/></a>
-  <a href="https://github.com/Hix-001/SIH-2026"><img src="https://img.shields.io/badge/SIH_2026-Smart_Automation-1a237e?style=for-the-badge&logo=github" alt="SIH 2026"/></a>
+  <img src="https://img.shields.io/badge/Constitution_%26-BNS_2023-1a237e?style=for-the-badge&logo=bookstack" alt="Constitution & BNS 2023"/>
   <img src="https://img.shields.io/badge/React_18-TypeScript-61dafb?style=for-the-badge&logo=react" alt="React 18"/>
   <img src="https://img.shields.io/badge/FastAPI-Python_3.11-009688?style=for-the-badge&logo=fastapi" alt="FastAPI"/>
   <img src="https://img.shields.io/badge/AI_Engine-Gemini_2.0_Flash-ffb300?style=for-the-badge&logo=google" alt="Gemini 2.0 Flash"/>
@@ -20,7 +20,7 @@
 
 ## ⚖️ Executive Summary
 
-**NyayaSetu (Justice Bridge)** is a next-generation legal technology platform built for the **Smart India Hackathon (SIH 2026)** under the **Smart Automation** theme. It addresses the systemic problem of legal accessibility, statutory ambiguity, and high initial legal fees for Indian citizens facing everyday disputes—such as unlawful landlord actions, online financial fraud (UPI scams), consumer service deficiencies, and property conflicts.
+**NyayaSetu (Justice Bridge)** is an independent civic legal technology platform built to bridge everyday legal accessibility gaps. It addresses statutory ambiguity and high initial legal fees for Indian citizens facing everyday disputes—such as unlawful landlord actions, online financial fraud (UPI scams), consumer service deficiencies, and workplace or property conflicts.
 
 Under **Article 39A of the Constitution of India** (Equal Justice and Free Legal Aid), NyayaSetu converts everyday natural language grievances into actionable, statutory intelligence under the newly enacted **Bharatiya Nyaya Sanhita (BNS 2023)**, **Bharatiya Nagarik Suraksha Sanhita (BNSS 2023)**, **Information Technology Act 2000**, and **Consumer Protection Act 2019**.
 
@@ -187,7 +187,7 @@ PROTOTYPE/
 │   ├── pages/                # HomePage, TriagePage, ResultsPage, LegalPage, AboutPage, PrivacyPage
 │   └── styles/               # index.css, variables.css, animations.css
 ├── backend/                  # Dockerized FastAPI backend (main.py, Dockerfile, requirements.txt)
-├── docs/                     # ARCHITECTURE.md (Cloud & Flowcharts), PRESENTATION.md (SIH Jury Deck), API.md
+├── docs/                     # ARCHITECTURE.md (Cloud & Flowcharts), PRESENTATION.md (Product Walkthrough), API.md
 ├── supabase/                 # schema.sql (PostgreSQL tables with Row-Level Security)
 ├── vercel.json               # SPA routing & deployment rules
 ├── package.json              # Dependencies and build scripts
@@ -208,5 +208,5 @@ NyayaSetu is engineered strictly in accordance with:
 ---
 
 <p align="center">
-  <sub>Built with ⚖️ by Team NyayaSetu for <strong>Smart India Hackathon (SIH 2026)</strong>.</sub>
+  <sub>Built with ⚖️ as an independent civic legal-tech project — <strong>NyayaSetu (Justice Bridge)</strong>.</sub>
 </p>
