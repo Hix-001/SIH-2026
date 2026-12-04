@@ -3,9 +3,11 @@ import { Link, useLocation } from 'react-router-dom';
 import { Scale, Menu, X, Globe, PhoneCall } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import LanguageSelector from '../common/LanguageSelector';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const Navbar: React.FC = () => {
   const location = useLocation();
+  const { t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Close mobile drawer on route change
@@ -14,10 +16,10 @@ export const Navbar: React.FC = () => {
   }, [location.pathname]);
 
   const navLinks = [
-    { name: 'Legal Triage', path: '/triage' },
-    { name: 'Constitution & Laws', path: '/legal' },
-    { name: 'Architecture', path: '/about' },
-    { name: 'Privacy Guarantee', path: '/privacy' },
+    { name: t('Legal Triage'), path: '/triage' },
+    { name: t('Constitution & Laws'), path: '/legal' },
+    { name: t('Architecture'), path: '/about' },
+    { name: t('Privacy Guarantee'), path: '/privacy' },
   ];
 
   const isActive = (path: string) => {
@@ -78,7 +80,7 @@ export const Navbar: React.FC = () => {
               className="hidden sm:inline-flex items-center gap-2 h-10 px-5 rounded-full text-sm font-semibold text-white bg-[#0f1c3f] hover:bg-[#1a2c5e] shadow-sm hover:shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               <Scale className="w-4 h-4 text-[#f5d76e]" />
-              <span>Launch Triage</span>
+              <span>{t('Launch Triage')}</span>
             </Link>
 
             <button
