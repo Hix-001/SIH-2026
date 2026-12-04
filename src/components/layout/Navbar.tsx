@@ -16,7 +16,7 @@ export const Navbar: React.FC = () => {
   const navLinks = [
     { name: 'Legal Triage', path: '/triage' },
     { name: 'Constitution & Laws', path: '/legal' },
-    { name: 'Architecture & SIH', path: '/about' },
+    { name: 'Architecture', path: '/about' },
     { name: 'Privacy Guarantee', path: '/privacy' },
   ];
 
@@ -42,9 +42,6 @@ export const Navbar: React.FC = () => {
               <div className="flex items-center gap-2">
                 <span className="text-xl sm:text-2xl font-bold text-[#0f1c3f] tracking-tight font-serif leading-none">
                   Nyaya <span className="text-[#a6720a]">Setu</span>
-                </span>
-                <span className="inline-flex items-center font-mono text-[9px] uppercase font-semibold tracking-wider px-2 py-0.5 rounded-full bg-[#fdf6e4] text-[#8a5a00] border border-[#e6c97a] leading-normal">
-                  SIH 2026
                 </span>
               </div>
               <span className="hidden md:block text-[10px] sm:text-[11px] text-[#6c6a64] font-medium tracking-widest uppercase mt-0.5">
