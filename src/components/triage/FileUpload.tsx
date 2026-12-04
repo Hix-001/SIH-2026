@@ -22,7 +22,7 @@ Vacation Date: 15th June 2026. Joint inspection done without damages. Landlord w
     const fileName = file.name;
     setExtractedContent(sampleEvidenceDoc);
     setUploadedFile(fileName, sampleEvidenceDoc);
-    toast.success(`Uploaded "${fileName}" with automated client-side PII scrubbing!`);
+    toast.success(`Loaded "${fileName}" with automated client-side PII scrubbing!`);
   };
 
   const handleDragOver = (e: React.DragEvent) => {
@@ -58,22 +58,22 @@ Vacation Date: 15th June 2026. Joint inspection done without damages. Landlord w
   const piiRedaction = extractedContent ? redactPII(extractedContent) : null;
 
   return (
-    <div className="glass-card rounded-3xl p-6 border border-gray-200 dark:border-judiciary-800 shadow-xl">
-      <div className="flex items-center justify-between mb-4">
+    <div className="bg-white rounded-3xl p-6 border border-[#e6dfd8] shadow-glass">
+      <div className="flex items-center justify-between gap-2 mb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-judiciary-100 dark:bg-judiciary-900 flex items-center justify-center text-judiciary-800 dark:text-gold">
+          <div className="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-[#0f1c3f]">
             <UploadCloud className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-judiciary-900 dark:text-white">
+            <h3 className="text-sm font-bold text-[#141413]">
               Evidence Document Upload
             </h3>
-            <p className="text-[11px] text-gray-500 dark:text-gray-400">
-              PDF, Rent Agreements, UPI screenshots, Invoices
+            <p className="text-[11px] text-[#6c6a64]">
+              PDF, Rent Agreements, UPI receipts
             </p>
           </div>
         </div>
-        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-secondary/10 text-secondary border border-secondary/20 flex items-center gap-1">
+        <span className="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1 shrink-0">
           <ShieldCheck className="w-3 h-3" />
           Auto-Scrubbed
         </span>
@@ -95,45 +95,47 @@ Vacation Date: 15th June 2026. Joint inspection done without damages. Landlord w
           onClick={() => fileInputRef.current?.click()}
           className={`border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all ${
             isDragging
-              ? 'border-gold bg-gold/10'
-              : 'border-gray-300 dark:border-judiciary-700 hover:border-judiciary-600 dark:hover:border-gold/50 bg-gray-50/50 dark:bg-judiciary-900/30'
+              ? 'border-[#b88214] bg-[#fdf6e4]'
+              : 'border-[#d4cbc0] hover:border-[#0f1c3f] bg-[#faf9f5]'
           }`}
         >
-          <UploadCloud className="w-8 h-8 text-gray-400 dark:text-gray-500 mx-auto mb-2" />
-          <div className="text-xs font-bold text-judiciary-900 dark:text-gray-200">
+          <UploadCloud className="w-8 h-8 text-[#8e8b82] mx-auto mb-2" />
+          <div className="text-xs font-bold text-[#141413]">
             Click to Browse or Drag & Drop Documents
           </div>
-          <div className="text-[11px] text-gray-500 dark:text-gray-400 mt-1">
-            Supports PDF, JPG, PNG up to 10MB
+          <div className="text-[11px] text-[#6c6a64] mt-1">
+            Supports PDF, JPG, PNG (Prototype Demo Parser)
           </div>
         </div>
       ) : (
         <div className="space-y-3">
-          <div className="p-3.5 rounded-2xl bg-judiciary-50 dark:bg-judiciary-900 border border-judiciary-200 dark:border-judiciary-800 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <FileText className="w-5 h-5 text-gold" />
-              <div>
-                <div className="text-xs font-bold text-judiciary-900 dark:text-gray-100 truncate max-w-[200px]">
+          <div className="p-3.5 rounded-2xl bg-[#faf9f5] border border-[#e6dfd8] flex items-center justify-between">
+            <div className="flex items-center gap-3 min-w-0">
+              <FileText className="w-5 h-5 text-[#a6720a] shrink-0" />
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-[#141413] truncate">
                   {uploadedFileName}
                 </div>
-                <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
+                <div className="text-[10px] text-emerald-700 font-semibold flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3" />
                   Text extracted & PII scrubbed
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1 shrink-0">
               <button
+                type="button"
                 onClick={() => setShowPiiDetails(!showPiiDetails)}
-                className="p-1.5 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-judiciary-800 transition-colors"
+                className="p-1.5 rounded-lg text-[#6c6a64] hover:text-[#141413] hover:bg-[#f5f0e8] transition-colors"
                 title={showPiiDetails ? 'Hide PII Details' : 'View Scrubbed PII'}
               >
                 {showPiiDetails ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
               <button
+                type="button"
                 onClick={handleClear}
-                className="p-1.5 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
+                className="p-1.5 rounded-lg text-red-600 hover:bg-red-50 transition-colors"
                 title="Remove File"
               >
                 <X className="w-4 h-4" />
@@ -142,11 +144,11 @@ Vacation Date: 15th June 2026. Joint inspection done without damages. Landlord w
           </div>
 
           {showPiiDetails && piiRedaction && (
-            <div className="p-3 rounded-xl bg-gray-900 text-white text-[11px] font-mono border border-gray-800 space-y-1">
-              <div className="font-bold text-gold text-xs mb-1">
+            <div className="p-3.5 rounded-2xl bg-[#faf9f5] text-[#141413] text-[11px] font-mono border border-emerald-200 space-y-1">
+              <div className="font-bold text-emerald-700 text-xs mb-1">
                 Client-Side Sanitized Content:
               </div>
-              <div className="whitespace-pre-wrap text-gray-300">
+              <div className="whitespace-pre-wrap text-[#3d3d3a]">
                 {piiRedaction.redactedText}
               </div>
             </div>
