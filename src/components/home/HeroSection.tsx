@@ -44,7 +44,7 @@ export const HeroSection: React.FC = () => {
             <div className="flex flex-wrap items-center gap-2.5">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#e6c97a] text-[#8a5a00] text-xs font-semibold shadow-sm">
                 <Sparkles className="w-3.5 h-3.5 text-[#c28b19]" />
-                <span>Smart India Hackathon 2026 • Smart Automation</span>
+                <span>Constitution, BNS 2023 & Citizen Rights</span>
               </div>
               <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#f5f0e8] border border-[#e6dfd8] text-xs text-[#252523]">
                 <img src="/logo.png" alt="NyayaSetu Logo" className="w-4 h-4 object-contain" />
