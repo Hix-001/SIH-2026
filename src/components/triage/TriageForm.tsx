@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';
 import { Scale, ArrowRight, ShieldCheck, AlertCircle, Sparkles, MapPin, IndianRupee, Calendar } from 'lucide-react';
 import { useTriage } from '../../context/TriageContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { CATEGORY_METADATA } from '../../utils/constants';
 import { LegalCategory, TriageFormData } from '../../types/legal.types';
 import { redactPII } from '../../utils/piiRedactor';
@@ -12,6 +13,7 @@ import { redactPII } from '../../utils/piiRedactor';
 export const TriageForm: React.FC = () => {
   const navigate = useNavigate();
   const { currentForm, updateFormField, runAnalysis, isAnalyzing } = useTriage();
+  const { currentLanguage, t } = useLanguage();
 
   const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm<TriageFormData>({
     defaultValues: currentForm
@@ -29,7 +31,7 @@ export const TriageForm: React.FC = () => {
     }
 
     try {
-      await runAnalysis(data);
+      await runAnalysis({ ...data, language: currentLanguage });
       toast.success('Legal triage and statutory analysis complete!');
       navigate('/results');
     } catch {
@@ -81,7 +83,7 @@ export const TriageForm: React.FC = () => {
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <label className="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#141413]">
-              Describe Your Legal Issue in Detail <span className="text-red-600">*</span>
+              {t('Describe Your Legal Issue in Detail')} <span className="text-red-600">*</span>
             </label>
             {piiRedaction.piiCount > 0 && (
               <span className="font-mono tabular-nums text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
@@ -180,7 +182,7 @@ export const TriageForm: React.FC = () => {
             className="px-7 py-3.5 rounded-full bg-[#0f1c3f] hover:bg-[#1a2c5e] text-white font-semibold text-sm shadow-blue-glow flex items-center justify-center gap-2 disabled:opacity-50 transition-all"
           >
             <Scale className="w-4 h-4 text-[#f5d76e]" />
-            <span>Run Legal Triage Analysis</span>
+            <span>{t('Run Legal Triage Analysis')}</span>
             <ArrowRight className="w-4 h-4" />
           </motion.button>
         </div>
