@@ -150,7 +150,7 @@ export const HeroSection: React.FC = () => {
                       <div className="font-mono text-[10px] font-bold text-[#8a5a00] uppercase tracking-wider">
                         Statutory Match
                       </div>
-                      <h4 className="text-base font-bold text-[#0f1c3f]">BNS Section 303 & 316</h4>
+                      <h4 className="text-base font-bold text-[#0f1c3f]">BNS Section 316 & 318</h4>
                     </div>
                   </div>
                   <span className="font-mono tabular-nums text-[11px] font-bold px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full shrink-0">
@@ -158,7 +158,7 @@ export const HeroSection: React.FC = () => {
                   </span>
                 </div>
                 <p className="text-xs text-[#3d3d3a] mt-3 leading-relaxed">
-                  Criminal Breach of Trust (Replaces IPC 405/406). Up to 3 years imprisonment + recovery.
+                  Criminal Breach of Trust & Cheating (Replaces IPC 405/406 & 420). Up to 5–7 years imprisonment + recovery.
                 </p>
               </motion.div>
 
