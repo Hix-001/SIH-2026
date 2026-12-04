@@ -51,7 +51,7 @@ export const AnalysisProgress: React.FC = () => {
             Analyzing Legal Standing
           </h3>
           <p className="font-mono text-xs text-[#6c6a64]">
-            Smart Automation Engine • SIH 2026
+            Automated Statutory Triage Engine
           </p>
         </div>
 
