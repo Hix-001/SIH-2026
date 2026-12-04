@@ -11,7 +11,7 @@ interface LayoutProps {
 
 export const Layout: React.FC<LayoutProps> = ({ children }) => {
   return (
-    <div className="min-h-screen flex flex-col bg-[#060a24] text-gray-100 relative pb-16">
+    <div className="min-h-screen flex flex-col bg-[#faf9f5] text-[#141413] relative pb-20 sm:pb-24">
       <EmergencyBanner />
       <Navbar />
       <LegalTicker />
