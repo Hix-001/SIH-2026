@@ -175,7 +175,7 @@ export class PDFGeneratorService {
     doc.text('CITIZEN LEGAL TRIAGE & RIGHTS ADVISORY REPORT', pageWidth / 2, 21, { align: 'center' });
     doc.setFontSize(8);
     doc.setTextColor(255, 255, 255);
-    doc.text(`Smart Automation SIH 2026 Prototype | Generated: ${new Date(result.generatedAt).toLocaleString('en-IN')}`, pageWidth / 2, 26, { align: 'center' });
+    doc.text(`NyayaSetu Citizen Legal Triage Advisory | Generated: ${new Date(result.generatedAt).toLocaleString('en-IN')}`, pageWidth / 2, 26, { align: 'center' });
     yPos = 38;
 
     // Case Details Card
@@ -286,7 +286,7 @@ export class PDFGeneratorService {
     doc.setFont('helvetica', 'italic');
     doc.setFontSize(7);
     doc.setTextColor(120, 120, 120);
-    doc.text('DISCLAIMER: This automated triage advisory is generated for informational legal guidance only under Smart Automation principles and does not constitute formal advocate representation. For official litigation, consult an empanelled advocate via NALSA (15100).', margin, yPos, { maxWidth: contentWidth });
+    doc.text('DISCLAIMER: This automated triage advisory is generated for informational legal guidance only and does not constitute formal advocate representation. For official litigation, consult an empanelled advocate via NALSA (15100).', margin, yPos, { maxWidth: contentWidth });
 
     doc.save(`NyayaSetu_Triage_Advisory_${result.queryId}.pdf`);
   }
