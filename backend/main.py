@@ -7,7 +7,7 @@ import re
 
 app = FastAPI(
     title="NyayaSetu - Citizen Legal Triage API",
-    description="Backend AI API for Citizen Legal Triage, Constitution of India, BNS/BNSS/BSA 2023 Statutory Mapping, and PII Scrubbing - SIH 2026",
+    description="Backend AI API for Citizen Legal Triage, Constitution of India, BNS/BNSS/BSA 2023 Statutory Mapping, and PII Scrubbing",
     version="1.1.0"
 )
 
