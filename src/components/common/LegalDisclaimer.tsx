@@ -20,7 +20,7 @@ export const LegalDisclaimer: React.FC = () => {
               Official Statutory & AI Legal Advisory Notice
             </h4>
             <span className="font-mono text-[10px] px-2.5 py-0.5 bg-white text-[#8a5a00] border border-[#e6c97a] font-semibold rounded-full uppercase">
-              SIH 2026 Smart Automation
+              Automated Triage Advisory
             </span>
           </div>
           <div className="text-xs sm:text-sm text-[#3d3d3a] space-y-1.5 leading-relaxed">
