@@ -1,6 +1,6 @@
 # 🏛️ NyayaSetu | System Architecture & Infrastructure Guide
 
-This document details the architectural blueprints, cloud hosting components (**Vercel**, **Render**, **Supabase**), programming languages, and data flow pipelines powering the **NyayaSetu (Justice Bridge)** platform for the **Smart India Hackathon (SIH 2026)**.
+This document details the architectural blueprints, cloud hosting components (**Vercel**, **Render**, **Supabase**), programming languages, and data flow pipelines powering the **NyayaSetu (Justice Bridge)** platform.
 
 ---
 
@@ -73,7 +73,7 @@ flowchart TD
 ### 3. 🗄️ Supabase (PostgreSQL Database & Storage)
 * **Role:** Scalable, enterprise-grade relational database with real-time capabilities.
 * **Key Responsibilities:**
-  * Stores anonymous dispute triage logs and user feedback for hackathon analytics.
+  * Stores anonymous dispute triage logs and user feedback for telemetry and reliability analytics.
   * Manages relational mappings for newly codified **BNS 2023** sections vs legacy **IPC 1860** statutes.
   * Enforces **Row-Level Security (RLS)** to guarantee zero cross-tenant data leakage and preserve citizen privacy.
 
@@ -87,7 +87,7 @@ flowchart TD
 | **Python (3.11+)** | Backend API | High-performance FastAPI server, Pydantic v2 data validation, and legal citation endpoints. |
 | **SQL (PostgreSQL)** | Database | Relational schemas, parameterized queries, statutory indexing, and RLS privacy policies. |
 | **HTML5 / CSS3** | Frontend Presentation | Semantic layout structure, modern viewport tags, and responsive containers. |
-| **TailwindCSS** | Design System | Translucent glassmorphism, judiciary dark theme tokens (`#060a24` & Gold), and utility scaling. |
+| **TailwindCSS** | Design System | Editorial light theme tokens (`#faf9f5` ivory canvas, `#0f1c3f` judicial navy, & `#b88214` gold), glass surfaces, and responsive utility scaling. |
 | **Framer Motion** | Animations & UX | macOS-style spring physics on the Floating Dock, scroll reveals, and mobile menu transitions. |
 | **Web Speech API** | Browser Native | Zero-latency hardware-accelerated speech-to-text (STT) and text-to-speech (TTS) in Indic languages. |
 | **jsPDF & html2canvas** | Document Engine | Pure client-side PDF document generation and court-compliant formatting. |
@@ -116,5 +116,5 @@ graph LR
 ---
 
 <p align="center">
-  <sub>Documented for <strong>Smart India Hackathon (SIH 2026)</strong> • Team NyayaSetu</sub>
+  <sub><strong>NyayaSetu (Justice Bridge)</strong> • System Architecture Documentation</sub>
 </p>
