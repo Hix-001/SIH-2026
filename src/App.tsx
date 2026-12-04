@@ -40,14 +40,14 @@ function App() {
                   toastOptions={{
                     duration: 4000,
                     style: {
-                      background: '#0d1442',
-                      color: '#ffffff',
-                      borderRadius: '16px',
-                      padding: '14px 18px',
+                      background: '#ffffff',
+                      color: '#141413',
+                      borderRadius: '14px',
+                      padding: '12px 16px',
                       fontSize: '13px',
                       fontWeight: 600,
-                      border: '1px solid rgba(245, 200, 66, 0.4)',
-                      boxShadow: '0 15px 40px rgba(0, 0, 0, 0.3)'
+                      border: '1px solid #e6dfd8',
+                      boxShadow: '0 10px 30px -6px rgba(15, 28, 63, 0.12)'
                     }
                   }}
                 />
