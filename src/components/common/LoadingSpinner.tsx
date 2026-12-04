@@ -22,15 +22,15 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
       <div className="relative">
         <motion.div
           animate={{ rotate: 360 }}
-          transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-          className={`${sizeClasses[size]} border-4 border-judiciary-200 border-t-judiciary-800 dark:border-judiciary-800 dark:border-t-gold rounded-full`}
+          transition={{ duration: 2.5, repeat: Infinity, ease: 'linear' }}
+          className={`${sizeClasses[size]} border-4 border-[#e6dfd8] border-t-[#0f1c3f] rounded-full`}
         />
         <div className="absolute inset-0 flex items-center justify-center">
-          <Scale className="w-5 h-5 text-gold animate-pulse" />
+          <Scale className="w-5 h-5 text-[#a6720a] animate-pulse" />
         </div>
       </div>
       {message && (
-        <p className="text-sm font-medium text-judiciary-800 dark:text-judiciary-200 animate-pulse">
+        <p className="text-sm font-medium text-[#0f1c3f] animate-pulse">
           {message}
         </p>
       )}
