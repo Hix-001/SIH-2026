@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Scale, FileCheck, FileText, Landmark, LayoutDashboard, RotateCcw, Download, ArrowRight } from 'lucide-react';
+import { Scale, FileCheck, FileText, Landmark, LayoutDashboard, RotateCcw } from 'lucide-react';
 import { useTriage } from '../context/TriageContext';
 import { LegalTriageService } from '../services/legal.service';
 import ResultsDashboard from '../components/results/ResultsDashboard';
@@ -18,7 +18,6 @@ export const ResultsPage: React.FC = () => {
   const { result, setResult, resetForm } = useTriage();
   const [activeTab, setActiveTab] = useState<'overview' | 'sections' | 'steps' | 'notice' | 'resources'>('overview');
 
-  // Fallback: If accessed directly without form submission, initialize default presentation scenario
   useEffect(() => {
     if (!result) {
       LegalTriageService.analyzeDispute({
@@ -38,10 +37,10 @@ export const ResultsPage: React.FC = () => {
 
   if (!result) {
     return (
-      <div className="min-h-[70vh] flex items-center justify-center p-6">
+      <div className="min-h-[70vh] flex items-center justify-center p-6 bg-[#faf9f5]">
         <div className="text-center space-y-4">
-          <div className="w-12 h-12 border-4 border-judiciary-700 border-t-gold rounded-full animate-spin mx-auto" />
-          <p className="text-sm font-semibold text-judiciary-800 dark:text-gold">
+          <div className="w-12 h-12 border-4 border-[#e6dfd8] border-t-[#0f1c3f] rounded-full animate-spin mx-auto" />
+          <p className="text-sm font-semibold text-[#0f1c3f]">
             Loading Legal Triage Assessment...
           </p>
         </div>
@@ -67,21 +66,21 @@ export const ResultsPage: React.FC = () => {
         />
       </Helmet>
 
-      <div className="min-h-screen py-10 bg-gradient-to-b from-[#f8f9fe] to-white dark:from-judiciary-950 dark:to-judiciary-900 transition-colors">
+      <div className="min-h-screen py-10 bg-[#faf9f5] text-[#141413] transition-colors">
         <div className="container mx-auto px-4 sm:px-6 max-w-6xl space-y-8">
           {/* Top Bar Navigation & Actions */}
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400">
-              <Link to="/" className="hover:text-judiciary-800 dark:hover:text-gold">Home</Link>
+          <div className="flex flex-wrap items-center justify-between gap-4 no-print">
+            <div className="flex items-center gap-2 font-mono text-xs font-medium text-[#6c6a64]">
+              <Link to="/" className="hover:text-[#0f1c3f]">Home</Link>
               <span>/</span>
-              <Link to="/triage" className="hover:text-judiciary-800 dark:hover:text-gold">Triage</Link>
+              <Link to="/triage" className="hover:text-[#0f1c3f]">Triage</Link>
               <span>/</span>
-              <span className="text-judiciary-900 dark:text-white font-bold">Results Dossier</span>
+              <span className="text-[#141413] font-bold">Results Dossier</span>
             </div>
 
             <button
               onClick={handleStartNewTriage}
-              className="px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-judiciary-900 border border-gray-300 dark:border-judiciary-700 text-judiciary-900 dark:text-gray-100 hover:border-gold transition-colors flex items-center gap-1.5 shadow-sm"
+              className="px-4 py-2 rounded-full text-xs font-bold bg-white border border-[#d4cbc0] text-[#141413] hover:bg-[#f5f0e8] transition-colors flex items-center gap-1.5 shadow-sm"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Start New Triage</span>
@@ -89,20 +88,20 @@ export const ResultsPage: React.FC = () => {
           </div>
 
           {/* Sub-Header Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-gray-200 dark:border-judiciary-800 scrollbar-none">
+          <div className="flex items-center gap-2 overflow-x-auto pb-3 border-b border-[#e6dfd8] no-print">
             {tabs.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id as any)}
-                  className={`px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 flex-shrink-0 transition-all ${
+                  className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 flex-shrink-0 transition-all ${
                     isActive
-                      ? 'bg-judiciary-800 text-white shadow-md dark:bg-gold dark:text-judiciary-950'
-                      : 'bg-white/80 dark:bg-judiciary-900/60 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-judiciary-800 border border-gray-200 dark:border-judiciary-800'
+                      ? 'bg-[#0f1c3f] text-white shadow-sm'
+                      : 'bg-white text-[#3d3d3a] hover:bg-[#f5f0e8] border border-[#e6dfd8]'
                   }`}
                 >
-                  <tab.icon className="w-4 h-4" />
+                  <tab.icon className={`w-4 h-4 ${isActive ? 'text-[#f5d76e]' : 'text-[#8a5a00]'}`} />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -172,8 +171,9 @@ export const ResultsPage: React.FC = () => {
             </AnimatePresence>
           </div>
 
-          {/* Statutory Disclaimer */}
-          <LegalDisclaimer />
+          <div className="no-print">
+            <LegalDisclaimer />
+          </div>
         </div>
       </div>
     </>
