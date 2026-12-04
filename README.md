@@ -181,13 +181,14 @@ PROTOTYPE/
 │   │   ├── triage/           # TriageForm, VoiceInput, FileUpload, AnalysisProgress
 │   │   └── results/          # ResultsDashboard, LegalSections, ActionableSteps, LegalNoticeGenerator
 │   ├── context/              # LanguageContext, ThemeContext, TriageContext
-│   ├── hooks/                # useSpeechRecognition, usePIIRedaction, useTranslation, useApi
+│   ├── data/                 # constitutionData (Preamble, Part III Rights, 22-Part Constitution index)
+│   ├── hooks/                # useSpeechRecognition
 │   ├── services/             # gemini.service, api.service, bhashini.service, tts.service, pdfGenerator
-│   ├── utils/                # constants (BNS KB), piiRedactor, formatters, validators
+│   ├── utils/                # constants (BNS/BNSS/BSA & Special Acts), piiRedactor, formatters, helpers
 │   ├── pages/                # HomePage, TriagePage, ResultsPage, LegalPage, AboutPage, PrivacyPage
 │   └── styles/               # index.css, variables.css, animations.css
 ├── backend/                  # Dockerized FastAPI backend (main.py, Dockerfile, requirements.txt)
-├── docs/                     # ARCHITECTURE.md (Cloud & Flowcharts), PRESENTATION.md (Product Walkthrough), API.md
+├── docs/                     # ARCHITECTURE.md (Cloud & Flowcharts), API.md
 ├── supabase/                 # schema.sql (PostgreSQL tables with Row-Level Security)
 ├── vercel.json               # SPA routing & deployment rules
 ├── package.json              # Dependencies and build scripts
