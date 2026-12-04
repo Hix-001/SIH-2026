@@ -20,7 +20,7 @@ flowchart TD
     end
 
     subgraph Intelligence["🧠 3. Legal Intelligence Layer"]
-        C -->|"If VITE_GEMINI_API_KEY Present"| D["🤖 Google Gemini 2.0 Flash API\n(Structured BNS 2023 JSON Schema)"]
+        C -->|"Online Backend Proxy (/api/v1/legal/analyze)"| D["🤖 Google Gemini 2.0 Flash API\n(Server-Only Key & JSON Schema)"]
         C -->|"Fallback / Offline / Private"| E["🏛️ Local Statutory Inference Engine\n(358+ BNS Knowledge Base in TS)"]
     end
 
@@ -99,15 +99,15 @@ flowchart TD
 
 ```mermaid
 graph LR
-    Input["Citizen Query"] --> Check{"VITE_GEMINI_API_KEY Configured in Environment?"}
-    Check -- Yes --> Gemini["🤖 Google Gemini 2.0 Flash\nLive Multi-turn Legal Reasoning"]
-    Check -- No / Offline --> Local["🏛️ Local Statutory Inference Engine\nKeyword Regex + BNS Knowledge Base"]
+    Input["Citizen Query (PII-Redacted Client-Side)"] --> Check{"GEMINI_API_KEY Configured on Backend Proxy?"}
+    Check -- Yes --> Gemini["🤖 Google Gemini 2.0 Flash\nServer-Proxied Multi-turn Reasoning"]
+    Check -- No / Offline --> Local["🏛️ Local Statutory Inference Engine\nKeyword Regex + BNS/BNSS/BSA & Constitution KB"]
     Gemini --> Output["Structured Legal Triage Output"]
     Local --> Output
 ```
 
-1. **Primary AI Engine (Google Gemini 2.0 Flash):**
-   * Invoked when `VITE_GEMINI_API_KEY` is provided in the environment.
+1. **Primary AI Engine (Server-Proxied Google Gemini 2.0 Flash):**
+   * Invoked strictly on the FastAPI backend when server-only `GEMINI_API_KEY` is provided in the backend environment (never shipped to browser JavaScript).
    * Generates dynamic legal evaluations, procedural timelines, and customized notice wording based on nuanced dispute context.
 2. **Deterministic Fallback Engine (Client-Side TypeScript):**
    * Executes automatically when offline, or when no API key is injected.
