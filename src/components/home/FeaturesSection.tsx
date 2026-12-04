@@ -1,14 +1,12 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Scale, ShieldCheck, Languages, Search, ArrowRight, CheckCircle2, Lock, Sparkles, BookOpen, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Scale, ShieldCheck, Languages, Search, CheckCircle2, Lock, Sparkles, BookOpen, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { STATUTE_KNOWLEDGE_BASE } from '../../utils/constants';
 import { redactPII } from '../../utils/piiRedactor';
 
 export const FeaturesSection: React.FC = () => {
-  // 1. State for BNS vs IPC Lookup Tool
   const [searchTerm, setSearchTerm] = useState('');
-  
-  // 2. State for Live PII Sandbox
   const [sandboxText, setSandboxText] = useState(
     'My landlord Ramesh (Phone: 9876543210, Aadhaar: 4321-5678-9012) refuses to refund my security deposit of ₹60,000 sent via UPI ramesh@okhdfcbank.'
   );
@@ -16,235 +14,269 @@ export const FeaturesSection: React.FC = () => {
   const sandboxRedaction = redactPII(sandboxText);
 
   const bnsItems = Object.values(STATUTE_KNOWLEDGE_BASE);
-  const filteredBns = bnsItems.filter(item => 
+  const filteredBns = bnsItems.filter(item =>
     item.section.toLowerCase().includes(searchTerm.toLowerCase()) ||
     (item.oldIpcSection && item.oldIpcSection.toLowerCase().includes(searchTerm.toLowerCase())) ||
-    item.title.toLowerCase().includes(searchTerm.toLowerCase())
+    item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    item.act.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   return (
-    <section className="py-24 bg-gradient-to-b from-[#060a24] via-[#080d30] to-[#060a24] text-white relative overflow-hidden">
-      {/* Background Decorative Lighting */}
-      <div className="absolute top-1/3 left-0 w-96 h-96 bg-judiciary-700/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-0 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
+    <section className="py-20 sm:py-24 bg-white text-[#141413] relative overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6 max-w-[1440px] relative z-10">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-18"
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-3xl mx-auto mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-judiciary-900/90 border border-gold/40 text-gold text-xs font-bold uppercase tracking-wider mb-4 shadow-sm shadow-gold/10">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fdf6e4] border border-[#e6c97a] text-[#8a5a00] font-mono text-[11px] font-bold uppercase tracking-wider mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-[#c28b19]" />
             <span>Core Innovation & Technical Highlights</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white font-sans tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#141413] font-sans tracking-[-0.02em]">
             Intelligent Legal Rights Architecture
           </h2>
-          <p className="text-base text-gray-300 mt-4 leading-relaxed">
+          <p className="text-base text-[#6c6a64] mt-4 leading-relaxed">
             Built from first principles for Indian citizens navigating new legal frameworks, digital evidence, and multilingual accessibility.
           </p>
         </motion.div>
 
-        {/* 3 Major Pillars with Staggered Entrance & Hover Physics */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+        {/* 3 Major Pillars */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-16 sm:mb-20">
           {/* Pillar 1 */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            whileHover={{ y: -8, transition: { duration: 0.2 } }}
-            className="p-8 rounded-3xl bg-[#0d1442]/80 backdrop-blur-xl border border-gold/25 hover:border-gold/60 shadow-xl hover:shadow-2xl hover:shadow-gold/10 transition-all group flex flex-col justify-between"
+            transition={{ duration: 0.45, delay: 0.05 }}
+            whileHover={{ y: -6, transition: { duration: 0.2 } }}
+            className="p-8 rounded-3xl bg-[#faf9f5] border border-[#e6dfd8] hover:border-[#b88214]/60 shadow-glass hover:shadow-glass-hover transition-all group flex flex-col justify-between"
           >
             <div>
-              <div className="w-14 h-14 rounded-2xl bg-judiciary-900 border border-gold/40 flex items-center justify-center text-gold mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform shadow-md">
-                <Scale className="w-7 h-7" />
+              <div className="w-12 h-12 rounded-2xl bg-[#fdf6e4] border border-[#e6c97a] flex items-center justify-center text-[#8a5a00] mb-6 group-hover:scale-105 transition-transform">
+                <Scale className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold text-white mb-3 group-hover:text-gold transition-colors">
+              <h3 className="text-xl font-bold text-[#141413] mb-3 group-hover:text-[#0f1c3f] transition-colors">
                 BNS 2023 Statutory Mapping
               </h3>
-              <p className="text-sm text-gray-300 leading-relaxed">
-                Auto-maps plain English, Hindi, or regional queries to exact Bharatiya Nyaya Sanhita (BNS 2023) sections, comparing them with legacy IPC sections for crystal clear clarity.
+              <p className="text-sm text-[#3d3d3a] leading-relaxed">
+                Auto-maps plain English, Hindi, or regional queries to exact Bharatiya Nyaya Sanhita (BNS 2023) sections, comparing them with legacy IPC sections for crystal clarity.
               </p>
             </div>
-            <div className="pt-6 flex items-center gap-1 text-xs font-bold text-gold group-hover:translate-x-1 transition-transform">
+            <Link
+              to="/legal"
+              className="pt-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#0f1c3f] hover:text-[#8a5a00] group-hover:translate-x-1 transition-all"
+            >
               <span>Explore BNS directory</span>
               <ChevronRight className="w-4 h-4" />
-            </div>
+            </Link>
           </motion.div>
 
           {/* Pillar 2 */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            whileHover={{ y: -8, transition: { duration: 0.2 } }}
-            className="p-8 rounded-3xl bg-[#0d1442]/80 backdrop-blur-xl border border-gold/25 hover:border-gold/60 shadow-xl hover:shadow-2xl hover:shadow-gold/10 transition-all group flex flex-col justify-between"
+            transition={{ duration: 0.45, delay: 0.12 }}
+            whileHover={{ y: -6, transition: { duration: 0.2 } }}
+            className="p-8 rounded-3xl bg-[#faf9f5] border border-[#e6dfd8] hover:border-emerald-300 shadow-glass hover:shadow-glass-hover transition-all group flex flex-col justify-between"
           >
             <div>
-              <div className="w-14 h-14 rounded-2xl bg-secondary-light/10 border border-secondary/40 flex items-center justify-center text-secondary-light mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform shadow-md">
-                <ShieldCheck className="w-7 h-7" />
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 mb-6 group-hover:scale-105 transition-transform">
+                <ShieldCheck className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold text-white mb-3 group-hover:text-gold transition-colors">
+              <h3 className="text-xl font-bold text-[#141413] mb-3 group-hover:text-[#0f1c3f] transition-colors">
                 Zero-Knowledge PII Redaction
               </h3>
-              <p className="text-sm text-gray-300 leading-relaxed">
-                Client-side scrubbing for Indian identifiers (Aadhaar 12-digit, PAN, mobile numbers, UPI handles, and bank accounts) before transmission, ensuring complete privacy compliance.
+              <p className="text-sm text-[#3d3d3a] leading-relaxed">
+                Client-side scrubbing for Indian identifiers (Aadhaar 12-digit, PAN, mobile numbers, UPI handles, and bank accounts) before transmission for DPDP Act privacy compliance.
               </p>
             </div>
-            <div className="pt-6 flex items-center gap-1 text-xs font-bold text-gold group-hover:translate-x-1 transition-transform">
-              <span>Client-side security</span>
+            <Link
+              to="/privacy"
+              className="pt-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#0f1c3f] hover:text-emerald-700 group-hover:translate-x-1 transition-all"
+            >
+              <span>Review privacy architecture</span>
               <ChevronRight className="w-4 h-4" />
-            </div>
+            </Link>
           </motion.div>
 
           {/* Pillar 3 */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            whileHover={{ y: -8, transition: { duration: 0.2 } }}
-            className="p-8 rounded-3xl bg-[#0d1442]/80 backdrop-blur-xl border border-gold/25 hover:border-gold/60 shadow-xl hover:shadow-2xl hover:shadow-gold/10 transition-all group flex flex-col justify-between"
+            transition={{ duration: 0.45, delay: 0.2 }}
+            whileHover={{ y: -6, transition: { duration: 0.2 } }}
+            className="p-8 rounded-3xl bg-[#faf9f5] border border-[#e6dfd8] hover:border-[#0f1c3f]/35 shadow-glass hover:shadow-glass-hover transition-all group flex flex-col justify-between"
           >
             <div>
-              <div className="w-14 h-14 rounded-2xl bg-amber-500/10 border border-gold/40 flex items-center justify-center text-gold mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform shadow-md">
-                <Languages className="w-7 h-7" />
+              <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-[#0f1c3f] mb-6 group-hover:scale-105 transition-transform">
+                <Languages className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold text-white mb-3 group-hover:text-gold transition-colors">
-                22 Indic Languages via Bhashini
+              <h3 className="text-xl font-bold text-[#141413] mb-3 group-hover:text-[#0f1c3f] transition-colors">
+                Multilingual Voice via Bhashini
               </h3>
-              <p className="text-sm text-gray-300 leading-relaxed">
+              <p className="text-sm text-[#3d3d3a] leading-relaxed">
                 Break language barriers with voice-to-text and automated legal translation across Hindi, Tamil, Telugu, Bengali, Marathi, and Gujarati with native legal terminology preservation.
               </p>
             </div>
-            <div className="pt-6 flex items-center gap-1 text-xs font-bold text-gold group-hover:translate-x-1 transition-transform">
-              <span>Multilingual Voice AI</span>
+            <Link
+              to="/triage?mode=voice"
+              className="pt-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#0f1c3f] hover:text-[#8a5a00] group-hover:translate-x-1 transition-all"
+            >
+              <span>Try voice triage</span>
               <ChevronRight className="w-4 h-4" />
-            </div>
+            </Link>
           </motion.div>
         </div>
 
         {/* Interactive Feature 1: Live BNS vs IPC Converter Tool */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="bg-gradient-to-br from-judiciary-900 to-judiciary-950 rounded-3xl p-6 sm:p-10 border border-gold/35 shadow-2xl mb-18 text-white relative overflow-hidden"
+          transition={{ duration: 0.6 }}
+          className="bg-[#faf9f5] rounded-3xl p-6 sm:p-10 border border-[#e6dfd8] shadow-glass mb-16"
         >
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-8 border-b border-white/10 pb-6">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-8 border-b border-[#e6dfd8] pb-6">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-gold uppercase tracking-wider mb-2">
-                <BookOpen className="w-4 h-4" />
+              <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold text-[#8a5a00] uppercase tracking-wider mb-2">
+                <BookOpen className="w-4 h-4 text-[#c28b19]" />
                 <span>Interactive Legal Directory</span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight">
                 BNS (2023) vs IPC Conversion Matrix
               </h3>
-              <p className="text-xs sm:text-sm text-gray-300 mt-1">
-                Search any old IPC section (e.g. 420, 406, 506) or criminal act to discover its newly codified BNS equivalent and penalties.
+              <p className="text-xs sm:text-sm text-[#6c6a64] mt-1">
+                Search any old IPC section (e.g. 420, 406, 506) or offence to discover its newly codified BNS equivalent and penalties.
               </p>
             </div>
 
-            {/* Search Bar */}
             <div className="relative w-full lg:w-96">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8e8b82]" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search IPC 420, Cheating, Theft, BNS 316..."
-                className="w-full pl-11 pr-4 py-3 bg-judiciary-950/80 rounded-2xl border border-judiciary-800 focus:border-gold focus:outline-none text-sm text-white placeholder-gray-500 shadow-inner"
+                placeholder="Search IPC 420, Cheating, BNS 316..."
+                className="w-full pl-11 pr-4 py-3 bg-white rounded-2xl border border-[#d4cbc0] focus:border-[#0f1c3f] focus:ring-2 focus:ring-[#0f1c3f]/10 focus:outline-none text-sm text-[#141413] placeholder-[#8e8b82] shadow-sm transition-all"
               />
             </div>
           </div>
 
-          {/* Results Table */}
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto bg-white rounded-2xl border border-[#e6dfd8]">
             <table className="w-full text-left text-sm">
-              <thead className="bg-judiciary-950/90 text-gray-400 text-xs uppercase tracking-wider border-b border-judiciary-800">
+              <thead className="bg-[#f5f0e8] text-[#6c6a64] font-mono text-[11px] uppercase tracking-wider border-b border-[#e6dfd8]">
                 <tr>
-                  <th className="py-3 px-4 font-bold">New BNS (2023)</th>
-                  <th className="py-3 px-4 font-bold">Old IPC Equivalent</th>
-                  <th className="py-3 px-4 font-bold">Legal Offence</th>
-                  <th className="py-3 px-4 font-bold">Punishment & Details</th>
+                  <th className="py-3.5 px-4 font-bold">New Statute / Section</th>
+                  <th className="py-3.5 px-4 font-bold">Legacy IPC / Reference</th>
+                  <th className="py-3.5 px-4 font-bold">Legal Offence</th>
+                  <th className="py-3.5 px-4 font-bold">Punishment & Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-judiciary-800/60">
-                {filteredBns.slice(0, 4).map((item) => (
-                  <tr key={item.section} className="hover:bg-judiciary-800/40 transition-colors">
-                    <td className="py-4 px-4 font-mono font-bold text-gold">
-                      {item.section}
-                    </td>
-                    <td className="py-4 px-4 font-mono text-gray-300">
-                      {item.oldIpcSection || 'N/A'}
-                    </td>
-                    <td className="py-4 px-4 font-semibold text-white">
-                      {item.title}
-                    </td>
-                    <td className="py-4 px-4 text-xs text-gray-300 leading-relaxed max-w-xs">
-                      {item.punishment}
+              <tbody className="divide-y divide-[#ebe6df]">
+                {filteredBns.length > 0 ? (
+                  filteredBns.slice(0, 4).map((item) => (
+                    <tr key={item.section} className="hover:bg-[#faf9f5] transition-colors">
+                      <td className="py-4 px-4 font-mono font-bold text-[#0f1c3f] whitespace-nowrap">
+                        {item.section}
+                      </td>
+                      <td className="py-4 px-4 font-mono text-xs text-[#6c6a64]">
+                        {item.oldIpcSection || 'Special Act'}
+                      </td>
+                      <td className="py-4 px-4 font-semibold text-[#141413]">
+                        {item.title}
+                      </td>
+                      <td className="py-4 px-4 text-xs text-[#3d3d3a] leading-relaxed max-w-xs">
+                        {item.punishment}
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan={4} className="py-8 px-4 text-center text-sm text-[#6c6a64]">
+                      No matching statutory entry found for "{searchTerm}". Try searching <strong>420</strong>, <strong>Cheating</strong>, <strong>Consumer</strong>, or <strong>66D</strong>.
                     </td>
                   </tr>
-                ))}
+                )}
               </tbody>
             </table>
+          </div>
+
+          <div className="mt-4 flex justify-end">
+            <Link
+              to="/legal"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0f1c3f] hover:text-[#8a5a00] transition-colors"
+            >
+              <span>View complete statutory directory ({bnsItems.length} provisions)</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </motion.div>
 
         {/* Interactive Feature 2: Live Client-Side PII Redactor Sandbox */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="bg-[#090e2e]/90 rounded-3xl p-6 sm:p-10 border border-judiciary-800 shadow-2xl relative overflow-hidden"
+          transition={{ duration: 0.6 }}
+          className="bg-[#f5f0e8]/80 rounded-3xl p-6 sm:p-10 border border-[#e6dfd8] shadow-glass"
         >
           <div className="mb-6">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-secondary-light uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold text-red-700 uppercase tracking-wider mb-2">
               <Lock className="w-4 h-4" />
-              <span>Real-Time Security Test</span>
+              <span>Real-Time Privacy Verification</span>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
-              Live Client-Side PII Redactor Demonstration
+            <h3 className="text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight">
+              Live Client-Side PII Redactor Sandbox
             </h3>
-            <p className="text-xs sm:text-sm text-gray-300 mt-1">
-              Type or edit real-world Indian details below to verify how sensitive identity data is sanitized in the browser before legal inference.
+            <p className="text-xs sm:text-sm text-[#6c6a64] mt-1">
+              Edit real-world Indian identifiers below (Aadhaar, PAN, Mobile, UPI) to verify how data is masked locally before AI inference.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div>
-              <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
+              <label className="block font-mono text-[11px] font-bold text-[#6c6a64] uppercase tracking-wider mb-2">
                 Raw Citizen Input (Simulated)
               </label>
               <textarea
                 value={sandboxText}
                 onChange={(e) => setSandboxText(e.target.value)}
                 rows={4}
-                className="w-full p-4 bg-judiciary-950/90 rounded-2xl border border-judiciary-800 focus:border-gold focus:outline-none text-sm text-white font-mono leading-relaxed resize-none shadow-inner"
+                className="w-full p-4 bg-white rounded-2xl border border-[#d4cbc0] focus:border-[#0f1c3f] focus:ring-2 focus:ring-[#0f1c3f]/10 focus:outline-none text-xs sm:text-sm text-[#141413] font-mono leading-relaxed resize-none shadow-sm transition-all"
               />
             </div>
 
             <div>
-              <div className="flex items-center justify-between mb-2">
-                <label className="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <label className="font-mono text-[11px] font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>Scrubbed Output (Safe for AI Processing)</span>
+                  <span>Scrubbed Output (Safe for Inference)</span>
                 </label>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span className="font-mono tabular-nums text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                   {sandboxRedaction.entities.length} PII Entities Masked
                 </span>
               </div>
-              <div className="p-4 bg-judiciary-950/90 rounded-2xl border border-emerald-500/30 text-sm text-gray-200 font-mono leading-relaxed min-h-[110px] break-words shadow-inner">
-                {sandboxRedaction.redactedText}
+              <div className="p-4 bg-white rounded-2xl border border-emerald-300 text-xs sm:text-sm text-[#141413] font-mono leading-relaxed min-h-[118px] break-words shadow-sm">
+                {sandboxRedaction.redactedText || 'Start typing above to test redaction...'}
               </div>
+              {sandboxRedaction.entities.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 mt-3">
+                  {sandboxRedaction.entities.map((ent, i) => (
+                    <span
+                      key={i}
+                      className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-[#e6dfd8] text-[#3d3d3a]"
+                    >
+                      ✓ {ent.label}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </motion.div>
