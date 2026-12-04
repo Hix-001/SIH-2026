@@ -32,31 +32,31 @@ export function getRiskColorClass(level: 'low' | 'moderate' | 'high' | 'critical
   switch (level) {
     case 'critical':
       return {
-        bg: 'bg-red-500/10 dark:bg-red-950/40',
-        text: 'text-red-600 dark:text-red-400',
-        border: 'border-red-500/30',
+        bg: 'bg-red-50',
+        text: 'text-red-700',
+        border: 'border-red-200',
         label: 'CRITICAL URGENCY'
       };
     case 'high':
       return {
-        bg: 'bg-amber-500/10 dark:bg-amber-950/40',
-        text: 'text-amber-600 dark:text-amber-400',
-        border: 'border-amber-500/30',
+        bg: 'bg-amber-50',
+        text: 'text-amber-800',
+        border: 'border-amber-200',
         label: 'HIGH PRIORITY'
       };
     case 'moderate':
       return {
-        bg: 'bg-blue-500/10 dark:bg-blue-950/40',
-        text: 'text-blue-600 dark:text-blue-400',
-        border: 'border-blue-500/30',
+        bg: 'bg-blue-50',
+        text: 'text-blue-700',
+        border: 'border-blue-200',
         label: 'MODERATE PRIORITY'
       };
     case 'low':
     default:
       return {
-        bg: 'bg-emerald-500/10 dark:bg-emerald-950/40',
-        text: 'text-emerald-600 dark:text-emerald-400',
-        border: 'border-emerald-500/30',
+        bg: 'bg-emerald-50',
+        text: 'text-emerald-700',
+        border: 'border-emerald-200',
         label: 'INFORMATIONAL'
       };
   }
