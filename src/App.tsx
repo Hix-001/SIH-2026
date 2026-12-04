@@ -28,6 +28,8 @@ function App() {
                     <Route path="/triage" element={<TriagePage />} />
                     <Route path="/results" element={<ResultsPage />} />
                     <Route path="/legal" element={<LegalPage />} />
+                    <Route path="/constitution" element={<LegalPage />} />
+                    <Route path="/rights" element={<LegalPage />} />
                     <Route path="/about" element={<AboutPage />} />
                     <Route path="/architecture" element={<AboutPage />} />
                     <Route path="/privacy" element={<PrivacyPage />} />
