@@ -12,7 +12,7 @@ export const PrivacyPage: React.FC = () => {
     },
     {
       title: 'Client Session Ephemerality',
-      description: 'NyayaSetu avoids collecting unmasked citizen identities in application forms. In-browser PII redaction replaces sensitive strings before any external Gemini LLM or backend API dispatch.',
+      description: 'NyayaSetu avoids collecting unmasked citizen identities in application forms. In-browser PII redaction replaces sensitive strings before any backend API proxy or LLM inference dispatch.',
       icon: ServerOff
     },
     {
@@ -100,7 +100,7 @@ export const PrivacyPage: React.FC = () => {
                   <tr>
                     <td className="py-3 px-4 font-semibold text-[#141413]">Mobile Phone</td>
                     <td className="py-3 px-4 text-red-700">+91 9876543210</td>
-                    <td className="py-3 px-4 text-emerald-700 font-bold">[PHONE_REDACTED: +91 98****3210]</td>
+                    <td className="py-3 px-4 text-emerald-700 font-bold">[PHONE_REDACTED: +91 ******3210]</td>
                     <td className="py-3 px-4 font-sans">Client-Side Masking</td>
                   </tr>
                   <tr>
