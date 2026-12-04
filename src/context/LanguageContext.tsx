@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { SUPPORTED_LANGUAGES } from '../utils/constants';
-import { BhashiniService } from '../services/bhashini.service';
+import { BhashiniService, INDIC_TRANSLATIONS } from '../services/bhashini.service';
 
 export type LanguageCode = typeof SUPPORTED_LANGUAGES[number]['code'];
 
@@ -40,20 +40,26 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     }
   };
 
-  // Synchronous dictionary translator
+  // Synchronous lookup from curated Indic dictionary, falling back cleanly to English
   const t = (key: string, fallback?: string): string => {
+    if (currentLanguage !== 'en') {
+      const localized = INDIC_TRANSLATIONS[currentLanguage]?.[key];
+      if (localized) return localized;
+    }
     return fallback || key;
   };
 
   return (
-    <LanguageContext.Provider value={{
-      currentLanguage,
-      setLanguage: setCurrentLanguage,
-      translate,
-      t,
-      isTranslating,
-      supportedLanguages: SUPPORTED_LANGUAGES
-    }}>
+    <LanguageContext.Provider
+      value={{
+        currentLanguage,
+        setLanguage: setCurrentLanguage,
+        translate,
+        t,
+        isTranslating,
+        supportedLanguages: SUPPORTED_LANGUAGES
+      }}
+    >
       {children}
     </LanguageContext.Provider>
   );
