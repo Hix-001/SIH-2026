@@ -4,10 +4,27 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
+        canvas: {
+          DEFAULT: '#faf9f5',
+          soft: '#f5f0e8',
+          card: '#efe9de',
+          white: '#ffffff',
+        },
+        ink: {
+          DEFAULT: '#141413',
+          strong: '#252523',
+          body: '#3d3d3a',
+          muted: '#6c6a64',
+          subtle: '#8e8b82',
+        },
+        hairline: {
+          DEFAULT: '#e6dfd8',
+          soft: '#ebe6df',
+          strong: '#d4cbc0',
+        },
         judiciary: {
           50: '#eef2ff',
           100: '#e0e7ff',
@@ -16,43 +33,45 @@ export default {
           400: '#818cf8',
           500: '#6366f1',
           600: '#4f46e5',
-          700: '#3949ab',
-          800: '#1a237e',
-          900: '#0d1442',
-          950: '#060a24',
+          700: '#2d3e8f',
+          800: '#162561',
+          900: '#0f1c3f',
+          950: '#0a1229',
         },
         primary: {
-          DEFAULT: '#1a237e',
-          light: '#3949ab',
-          dark: '#0d1442',
+          DEFAULT: '#0f1c3f',
+          light: '#2d3e8f',
+          dark: '#0a1229',
         },
         secondary: {
           DEFAULT: '#c62828',
           light: '#e53935',
-          dark: '#b71c1c',
+          dark: '#9e1c1c',
         },
         accent: {
-          DEFAULT: '#f5c842',
-          light: '#fdd835',
-          dark: '#f9a825',
+          DEFAULT: '#d99b26',
+          light: '#f5c842',
+          dark: '#9a6700',
         },
         gold: {
-          DEFAULT: '#d4af37',
+          DEFAULT: '#c28b19',
           light: '#f5d76e',
-          dark: '#aa8c2c',
+          dark: '#8c6109',
+          ink: '#8a5a00',
+          soft: '#fdf6e4',
         }
       },
       fontFamily: {
-        sans: ['Inter', 'Outfit', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         serif: ['"Playfair Display"', 'Georgia', 'serif'],
-        display: ['"Playfair Display"', 'serif'],
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       backgroundImage: {
-        'gradient-hero': 'linear-gradient(135deg, #0d1442 0%, #1a237e 50%, #c62828 100%)',
-        'gradient-primary': 'linear-gradient(135deg, #1a237e 0%, #3949ab 100%)',
-        'gradient-gold': 'linear-gradient(135deg, #d4af37 0%, #f5c842 100%)',
-        'gradient-card': 'linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 249, 250, 0.9) 100%)',
-        'gradient-dark-card': 'linear-gradient(135deg, rgba(13, 20, 66, 0.9) 0%, rgba(6, 10, 36, 0.9) 100%)',
+        'gradient-hero': 'radial-gradient(ellipse 85% 60% at 50% 0%, rgba(212, 175, 55, 0.14) 0%, rgba(238, 242, 255, 0.65) 55%, #faf9f5 100%)',
+        'gradient-primary': 'linear-gradient(135deg, #0f1c3f 0%, #243b7a 100%)',
+        'gradient-gold': 'linear-gradient(135deg, #b88214 0%, #d9a326 100%)',
+        'gradient-card': 'linear-gradient(180deg, #ffffff 0%, #faf9f5 100%)',
       },
       animation: {
         'float': 'float 6s ease-in-out infinite',
@@ -65,7 +84,7 @@ export default {
       keyframes: {
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-15px)' },
+          '50%': { transform: 'translateY(-10px)' },
         },
         gradientShift: {
           '0%': { backgroundPosition: '0% 50%' },
@@ -83,12 +102,12 @@ export default {
         }
       },
       boxShadow: {
-        'glass': '0 20px 60px rgba(26, 35, 126, 0.1)',
-        'glass-hover': '0 25px 70px rgba(26, 35, 126, 0.18)',
-        'gold-glow': '0 0 25px rgba(245, 200, 66, 0.4)',
-        'blue-glow': '0 0 30px rgba(57, 73, 171, 0.35)',
+        'glass': '0 1px 2px rgba(20, 20, 19, 0.04), 0 8px 24px -4px rgba(15, 28, 63, 0.06)',
+        'glass-hover': '0 4px 8px rgba(20, 20, 19, 0.06), 0 18px 38px -8px rgba(15, 28, 63, 0.12)',
+        'gold-glow': '0 6px 20px -4px rgba(194, 139, 25, 0.35)',
+        'blue-glow': '0 8px 24px -4px rgba(15, 28, 63, 0.22)',
       }
     },
   },
   plugins: [],
-}
+};
