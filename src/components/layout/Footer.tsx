@@ -35,23 +35,23 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-xs text-[#3d3d3a]">
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#b88214]"></span>
-                <span>Bharatiya Nyaya Sanhita (BNS), 2023</span>
+                <span>Constitution of India (Parts I–XXII & Rights)</span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#b88214]"></span>
-                <span>Information Technology Act, 2000</span>
+                <span>BNS, BNSS & BSA Criminal Reforms, 2023</span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#b88214]"></span>
-                <span>Consumer Protection Act, 2019</span>
+                <span>IT Act 2000 & DPDP Data Protection Act 2023</span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#b88214]"></span>
-                <span>Section 138 Negotiable Instruments Act</span>
+                <span>Consumer Protection 2019 & Sec 138 NI Act</span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#b88214]"></span>
-                <span>Real Estate (RERA) & State Tenancy Acts</span>
+                <span>RERA 2016, Code on Wages, POSH & RTI Act</span>
               </li>
             </ul>
           </div>
@@ -158,7 +158,7 @@ export const Footer: React.FC = () => {
           </div>
           <div className="flex items-center gap-6 font-medium">
             <Link to="/privacy" className="hover:text-[#0f1c3f] transition-colors">Privacy Guarantee</Link>
-            <Link to="/legal" className="hover:text-[#0f1c3f] transition-colors">BNS Directory</Link>
+            <Link to="/legal" className="hover:text-[#0f1c3f] transition-colors">Constitution & Laws</Link>
             <Link to="/about" className="hover:text-[#0f1c3f] transition-colors">System Architecture</Link>
           </div>
         </div>
