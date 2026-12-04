@@ -6,7 +6,7 @@ export const LegalTicker: React.FC = () => {
   const tickerItems = [
     {
       icon: Scale,
-      text: 'BNS Section 316 (Cheating) replaces erstwhile IPC 420 with modernized digital fraud definitions',
+      text: 'BNS Section 318 (Cheating) & 316 (Breach of Trust) replace erstwhile IPC 420 & 406 with modernized fraud rules',
       link: '/legal',
       badge: 'BNS 2023',
       badgeColor: 'bg-amber-50 text-amber-800 border-amber-200'
