@@ -89,7 +89,7 @@ export const AboutPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Live System Architecture & SIH 2026 | NyayaSetu</title>
+        <title>System Architecture | NyayaSetu</title>
         <meta
           name="description"
           content="Explore the live system architecture, cloud deployment blueprints (Vercel, Render, Supabase), and tech stack powering NyayaSetu."
@@ -108,7 +108,7 @@ export const AboutPage: React.FC = () => {
           >
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-[#8a5a00] font-mono text-[11px] font-bold uppercase tracking-wider border border-[#e6c97a] shadow-sm">
               <Award className="w-4 h-4 text-[#c28b19]" />
-              <span>Smart India Hackathon 2026 • System Architecture</span>
+              <span>System Blueprint • Technical Architecture</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-bold text-[#141413] font-sans tracking-[-0.025em] leading-tight">
               NyayaSetu System Blueprint & Cloud Architecture
