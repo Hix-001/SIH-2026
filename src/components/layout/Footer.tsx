@@ -23,7 +23,7 @@ export const Footer: React.FC = () => {
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#e6dfd8] text-xs font-medium text-[#8a5a00]">
               <Award className="w-4 h-4 text-[#b88214]" />
-              <span>Smart Automation • SIH 2026 Prototype</span>
+              <span>Civic Legal-Tech Platform</span>
             </div>
           </div>
 
@@ -154,7 +154,7 @@ export const Footer: React.FC = () => {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-[#e6dfd8] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6c6a64]">
           <div>
-            © 2026 NyayaSetu. Built for Smart India Hackathon (SIH 2026).
+            © 2026 NyayaSetu. Independent Civic Legal-Tech Project.
           </div>
           <div className="flex items-center gap-6 font-medium">
             <Link to="/privacy" className="hover:text-[#0f1c3f] transition-colors">Privacy Guarantee</Link>
