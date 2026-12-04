@@ -1,58 +1,272 @@
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
-from typing import List, Optional
+from collections import defaultdict
+from threading import Lock
+from typing import Any, Dict, List, Optional
 import datetime
+import json
+import logging
+import os
 import re
+import time
+from urllib import request as url_request
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field
+
+
+def post_json(url: str, headers: Dict[str, str], payload: Dict[str, Any], timeout: int = 15) -> Dict[str, Any]:
+    """Send an HTTPS JSON POST request using Python standard library urllib."""
+    body = json.dumps(payload).encode("utf-8")
+    req = url_request.Request(url, data=body, headers=headers, method="POST")
+    with url_request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read().decode("utf-8")
+        return json.loads(raw)
+
+logger = logging.getLogger("nyayasetu")
+
+DEFAULT_ALLOWED_ORIGINS = [
+    "https://nyayasetu.harshjha.me",
+    "https://www.nyayasetu.harshjha.me",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+
+def parse_allowed_origins(raw_origins: Optional[str]) -> List[str]:
+    """Parse explicit CORS origins from environment while rejecting wildcard '*'."""
+    if not raw_origins:
+        return list(DEFAULT_ALLOWED_ORIGINS)
+    parsed = [
+        origin.strip().rstrip("/")
+        for origin in raw_origins.split(",")
+        if origin.strip() and origin.strip() != "*"
+    ]
+    return parsed if parsed else list(DEFAULT_ALLOWED_ORIGINS)
+
+
+class InMemoryRateLimiter:
+    """Thread-safe sliding-window per-IP rate limiter for API endpoints."""
+
+    def __init__(self, max_requests: int = 30, window_seconds: int = 60) -> None:
+        self.max_requests = max_requests
+        self.window_seconds = window_seconds
+        self._hits: Dict[str, List[float]] = defaultdict(list)
+        self._lock = Lock()
+
+    def is_allowed(self, client_key: str) -> bool:
+        now = time.monotonic()
+        cutoff = now - self.window_seconds
+        with self._lock:
+            recent = [ts for ts in self._hits[client_key] if ts > cutoff]
+            if len(recent) >= self.max_requests:
+                self._hits[client_key] = recent
+                return False
+            recent.append(now)
+            self._hits[client_key] = recent
+            return True
+
+
+ALLOWED_ORIGINS = parse_allowed_origins(os.getenv("ALLOWED_ORIGINS"))
+rate_limiter = InMemoryRateLimiter(
+    max_requests=int(os.getenv("RATE_LIMIT_MAX_REQUESTS", "30")),
+    window_seconds=int(os.getenv("RATE_LIMIT_WINDOW_SECONDS", "60")),
+)
 
 app = FastAPI(
     title="NyayaSetu - Citizen Legal Triage API",
     description="Backend AI API for Citizen Legal Triage, Constitution of India, BNS/BNSS/BSA 2023 Statutory Mapping, and PII Scrubbing",
-    version="1.1.0"
+    version="1.2.0"
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=ALLOWED_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Accept"],
 )
+
+
+@app.middleware("http")
+async def security_and_rate_limit_middleware(request: Request, call_next):
+    path = request.url.path
+    if request.method != "OPTIONS" and path.startswith("/api/v1/") and path != "/api/v1/health":
+        forwarded_for = request.headers.get("x-forwarded-for", "")
+        client_ip = (
+            forwarded_for.split(",")[0].strip()
+            if forwarded_for
+            else (request.client.host if request.client else "unknown")
+        )
+        if not rate_limiter.is_allowed(client_ip):
+            return JSONResponse(
+                status_code=429,
+                content={"detail": "Rate limit exceeded. Please wait before submitting another legal query."},
+            )
+
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
 
 # ----------------- Request / Response Models -----------------
 
 class TriageRequest(BaseModel):
-    query: str = Field(..., min_length=10, description="Dispute facts in citizen's words")
-    categoryHint: Optional[str] = None
-    incidentDate: Optional[str] = None
-    disputeAmount: Optional[str] = None
-    stateOrCity: Optional[str] = None
-    uploadedEvidenceName: Optional[str] = None
+    query: str = Field(..., min_length=10, max_length=6000, description="Dispute facts in citizen's words")
+    categoryHint: Optional[str] = Field(default=None, max_length=80)
+    incidentDate: Optional[str] = Field(default=None, max_length=40)
+    disputeAmount: Optional[str] = Field(default=None, max_length=80)
+    stateOrCity: Optional[str] = Field(default=None, max_length=120)
+    uploadedEvidenceName: Optional[str] = Field(default=None, max_length=180)
     isUrgent: Optional[bool] = False
-    language: Optional[str] = "en"
+    language: Optional[str] = Field(default="en", max_length=16)
+
 
 class PIIRedactRequest(BaseModel):
-    text: str
+    text: str = Field(..., max_length=8000)
+
 
 class BhashiniTranslateRequest(BaseModel):
-    text: str
-    sourceLang: str = "en"
-    targetLang: str = "hi"
+    text: str = Field(..., min_length=1, max_length=3000)
+    sourceLang: str = Field(default="en", max_length=12)
+    targetLang: str = Field(default="hi", max_length=12)
+
 
 # ----------------- Helper Logic -----------------
 
 def scrub_pii(text: str) -> str:
+    """Redact Indian identity markers, financial handles, and contact info."""
+    if not text:
+        return ""
+    # 16-digit Payment Cards
+    text = re.sub(
+        r'(?<!\d)(?:\d{4}[\s-]?){3}\d{4}(?!\d)',
+        lambda m: f"[CARD_REDACTED: XXXX-XXXX-XXXX-{re.sub(r'[^0-9]', '', m.group(0))[-4:]}]",
+        text,
+    )
+    # Prefixed Bank Account Number (must run before Aadhaar)
+    text = re.sub(
+        r'(?:(?:a\/c|account)(?:\s*(?:no\.?|number))?[:\s-]+)(\d{9,18})',
+        lambda m: f"[BANK_ACCOUNT_REDACTED: A/C ******{m.group(1)[-4:]}]",
+        text,
+        flags=re.IGNORECASE,
+    )
     # Aadhaar (12 digits)
-    text = re.sub(r'\b[2-9]{1}[0-9]{3}[\s-]?[0-9]{4}[\s-]?[0-9]{4}\b', '[AADHAAR: XXXX-XXXX-1234]', text)
-    # PAN Card
-    text = re.sub(r'\b[A-Z]{5}[0-9]{4}[A-Z]{1}\b', '[PAN: ABC****F]', text)
-    # Phone (10 digits)
-    text = re.sub(r'(?:\+?91[\s-]?)?[6-9]\d{9}\b', '[PHONE: +91 98****3210]', text)
+    text = re.sub(
+        r'(?<!\d)[2-9]{1}[0-9]{3}[\s-]?[0-9]{4}[\s-]?[0-9]{4}(?!\d)',
+        lambda m: f"[AADHAAR_REDACTED: XXXX-XXXX-{re.sub(r'[^0-9]', '', m.group(0))[-4:]}]",
+        text,
+    )
+    # PAN Card (supports underscored filenames too)
+    text = re.sub(
+        r'(?<![A-Za-z0-9])[A-Z]{5}[0-9]{4}[A-Z]{1}(?![A-Za-z0-9])',
+        lambda m: f"[PAN_REDACTED: {m.group(0)[:3]}****{m.group(0)[-1]}]",
+        text,
+    )
+    # Bank IFSC
+    text = re.sub(
+        r'(?<![A-Za-z0-9])[A-Z]{4}0[A-Z0-9]{6}(?![A-Za-z0-9])',
+        lambda m: f"[IFSC_REDACTED: {m.group(0)[:4]}0******]",
+        text,
+    )
+    # Indian Mobile Phone (10 digits)
+    text = re.sub(
+        r'(?<!\d)(?:\+?91[\s-]?)?[6-9]\d{9}(?!\d)',
+        lambda m: f"[PHONE_REDACTED: +91 ******{re.sub(r'[^0-9]', '', m.group(0))[-4:]}]",
+        text,
+    )
+    # UPI Handle (check before generic email)
+    text = re.sub(
+        r'(?<![A-Za-z0-9])[a-zA-Z0-9.\-_]{2,}@(okhdfcbank|okaxis|oksbi|okicici|paytm|ybl|ibl|axl|upi|apl|waaxis|wahdfcbank|wasbi|sbi|hdfcbank|icici|kotak|federal|indus|aubank|barodampay)\b',
+        lambda m: f"[UPI_REDACTED: {m.group(0).split('@')[0][:2]}***@{m.group(0).split('@')[1]}]",
+        text,
+        flags=re.IGNORECASE,
+    )
     # Email
-    text = re.sub(r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,7}\b', '[EMAIL: u***@domain.com]', text)
-    # UPI
-    text = re.sub(r'\b[a-zA-Z0-9.\-_]{3,}@(okhdfcbank|okaxis|oksbi|okicici|paytm|ybl|ibl|axl|upi)\b', '[UPI: u***@upi]', text)
+    text = re.sub(
+        r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,7}\b',
+        '[EMAIL_REDACTED: u***@domain.com]',
+        text,
+    )
     return text
+
+
+def try_gemini_analysis(scrubbed_query: str, req: TriageRequest) -> Optional[Dict[str, Any]]:
+    """Invoke Google Gemini on the backend using server-only GEMINI_API_KEY env var."""
+    api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
+    if not api_key or "your_" in api_key.lower():
+        return None
+
+    model = (os.getenv("GEMINI_MODEL") or "gemini-2.0-flash").strip()
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+
+    prompt = (
+        "You are NyayaSetu, an Indian Legal Triage Engine covering the Constitution of India "
+        "(Part III Fundamental Rights Art. 14, 19, 21, 22, 32/226 Writs, 39A, 51A), BNS 2023, "
+        "BNSS 2023 (Sec 173 Zero FIR, Sec 35-36 Arrest Rights), BSA 2023 (Sec 63 Digital Records), "
+        "IT Act 2000, DPDP Act 2023, CPA 2019, Sec 138 NI Act, Code on Wages 2019, POSH Act 2013, "
+        "Motor Vehicles Act 1988, RTI Act 2005, and RERA 2016.\n"
+        "Output strictly valid JSON with keys: category, categoryDisplayName, summary, intent, "
+        "riskLevel (low|moderate|high|critical), riskReason, limitationPeriod, statutoryTimeframeNotice, "
+        "legalSections, actionSteps, authorities, precedents, noticeTemplate.\n"
+        f"Metadata: Amount={scrub_pii(req.disputeAmount or 'Not specified')}, "
+        f"Date={req.incidentDate or 'Recent'}, Location={scrub_pii(req.stateOrCity or 'India')}, "
+        f"Language={req.language or 'en'}.\n"
+        f"Sanitized Query:\n{scrubbed_query}"
+    )
+
+    try:
+        payload = post_json(
+            url,
+            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+            payload={
+                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2},
+            },
+            timeout=15,
+        )
+        raw_text = payload["candidates"][0]["content"]["parts"][0]["text"]
+        parsed = json.loads(raw_text)
+        today_str = datetime.date.today().strftime("%d %B %Y")
+        notice = parsed.get("noticeTemplate") or {}
+        notice.setdefault("senderName", "[Your Name / Complainant]")
+        notice.setdefault("senderAddress", "[Your Address]")
+        notice.setdefault("senderPhone", "[Phone / Email]")
+        notice.setdefault("receiverName", "[Opposite Party]")
+        notice.setdefault("receiverAddress", "[Opposite Party Address]")
+        notice.setdefault("subject", "FORMAL STATUTORY DEMAND NOTICE")
+        notice.setdefault("facts", ["That the Complainant suffered statutory breach and loss."])
+        notice.setdefault("demands", ["Resolve and restitute within 15 days of receipt."])
+        notice.setdefault("statutoryNoticeDays", 15)
+        notice["draftedDate"] = today_str
+
+        return {
+            "queryId": f"gemini_{datetime.datetime.utcnow().strftime('%Y%m%d%H%M%S')}",
+            "originalQuery": scrubbed_query,
+            "redactedQuery": scrubbed_query,
+            "category": parsed.get("category") or req.categoryHint or "general_civil_criminal",
+            "categoryDisplayName": parsed.get("categoryDisplayName") or "Citizen Legal Triage",
+            "summary": parsed.get("summary") or "Structured legal assessment generated.",
+            "intent": parsed.get("intent") or parsed.get("category") or "general_civil_criminal",
+            "riskLevel": parsed.get("riskLevel") if parsed.get("riskLevel") in {"low", "moderate", "high", "critical"} else "moderate",
+            "riskReason": parsed.get("riskReason") or "Statutory timelines apply.",
+            "limitationPeriod": parsed.get("limitationPeriod") or "3 Years under Limitation Act, 1963.",
+            "statutoryTimeframeNotice": parsed.get("statutoryTimeframeNotice") or "15 Days Formal Demand Notice",
+            "legalSections": parsed.get("legalSections") or [],
+            "actionSteps": parsed.get("actionSteps") or [],
+            "authorities": parsed.get("authorities") or [],
+            "precedents": parsed.get("precedents") or [],
+            "noticeTemplate": notice,
+            "piiItemsFound": [],
+            "generatedAt": datetime.datetime.utcnow().isoformat(),
+        }
+    except Exception as exc:
+        logger.warning("Server-side Gemini call failed; falling back to statutory classifier: %s", exc)
+        return None
+
 
 # ----------------- API Endpoints -----------------
 
@@ -64,8 +278,11 @@ def health_check():
         "status": "healthy",
         "service": "NyayaSetu Legal Triage Engine",
         "bns_codified_version": "2023.1",
+        "gemini_server_proxy": bool((os.getenv("GEMINI_API_KEY") or "").strip()),
+        "bhashini_server_proxy": bool((os.getenv("BHASHINI_API_KEY") or "").strip()),
         "timestamp": datetime.datetime.utcnow().isoformat()
     }
+
 
 @app.post("/api/v1/pii/redact")
 def redact_pii_endpoint(req: PIIRedactRequest):
@@ -76,14 +293,85 @@ def redact_pii_endpoint(req: PIIRedactRequest):
         "redactedText": scrubbed
     }
 
+
+@app.post("/api/v1/translate")
+def translate_endpoint(req: BhashiniTranslateRequest):
+    if req.targetLang == "en" or req.targetLang == req.sourceLang:
+        return {
+            "translatedText": req.text,
+            "sourceLang": req.sourceLang,
+            "targetLang": req.targetLang,
+            "confidenceScore": 1.0,
+            "mode": "identity",
+        }
+
+    api_key = (os.getenv("BHASHINI_API_KEY") or "").strip()
+    user_id = (os.getenv("BHASHINI_USER_ID") or "").strip()
+    pipeline_id = (os.getenv("BHASHINI_PIPELINE_ID") or "").strip()
+    if api_key and user_id and pipeline_id and "your_" not in api_key.lower():
+        try:
+            bhashini_payload = post_json(
+                "https://dhruva-api.bhashini.gov.in/services/inference/pipeline",
+                headers={
+                    "Authorization": api_key,
+                    "userID": user_id,
+                    "Content-Type": "application/json",
+                },
+                payload={
+                    "pipelineTasks": [
+                        {
+                            "taskType": "translation",
+                            "config": {
+                                "language": {
+                                    "sourceLanguage": req.sourceLang,
+                                    "targetLanguage": req.targetLang,
+                                },
+                                "serviceId": pipeline_id,
+                            },
+                        }
+                    ],
+                    "inputData": {"input": [{"source": req.text}]},
+                },
+                timeout=8,
+            )
+            target_text = bhashini_payload["pipelineResponse"][0]["output"][0]["target"]
+            return {
+                "translatedText": target_text,
+                "sourceLang": req.sourceLang,
+                "targetLang": req.targetLang,
+                "confidenceScore": 0.95,
+                "mode": "bhashini_live",
+            }
+        except Exception as exc:
+            logger.warning("Bhashini inference call failed: %s", exc)
+
+    return {
+        "translatedText": req.text,
+        "sourceLang": req.sourceLang,
+        "targetLang": req.targetLang,
+        "confidenceScore": 0.9,
+        "mode": "fallback",
+    }
+
+
 @app.post("/api/v1/legal/analyze")
 def analyze_dispute_endpoint(req: TriageRequest):
-    query_lower = req.query.lower()
     scrubbed_query = scrub_pii(req.query)
 
-    # Classification
-    amount_text = req.disputeAmount.strip() if req.disputeAmount and req.disputeAmount.strip() else "the claimed amount"
-    city_text = req.stateOrCity.strip() if req.stateOrCity and req.stateOrCity.strip() else "[City / State]"
+    # Try secure server-side Gemini inference first if configured
+    gemini_result = try_gemini_analysis(scrubbed_query, req)
+    if gemini_result is not None:
+        return {
+            "success": True,
+            "data": gemini_result,
+            "timestamp": datetime.datetime.utcnow().isoformat()
+        }
+
+    query_lower = scrubbed_query.lower()
+
+    # Deterministic Statutory Classification Fallback
+    amount_text = scrub_pii(req.disputeAmount.strip()) if req.disputeAmount and req.disputeAmount.strip() else "the claimed amount"
+    city_text = scrub_pii(req.stateOrCity.strip()) if req.stateOrCity and req.stateOrCity.strip() else "[City / State]"
     date_text = req.incidentDate.strip() if req.incidentDate and req.incidentDate.strip() else "the relevant date(s)"
 
     authorities = [
@@ -470,7 +758,7 @@ def analyze_dispute_endpoint(req: TriageRequest):
         "success": True,
         "data": {
             "queryId": f"bns_{datetime.datetime.utcnow().strftime('%Y%m%d%H%M%S')}",
-            "originalQuery": req.query,
+            "originalQuery": scrubbed_query,
             "redactedQuery": scrubbed_query,
             "category": category,
             "categoryDisplayName": category_name,
