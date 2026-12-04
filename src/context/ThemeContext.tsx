@@ -7,7 +7,7 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  isDark: true,
+  isDark: false,
   toggleTheme: () => {},
   setTheme: () => {}
 });
@@ -15,13 +15,13 @@ const ThemeContext = createContext<ThemeContextType>({
 export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('nyayasetu_theme', 'dark');
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('nyayasetu_theme', 'light');
     }
   }, []);
 
   return (
-    <ThemeContext.Provider value={{ isDark: true, toggleTheme: () => {}, setTheme: () => {} }}>
+    <ThemeContext.Provider value={{ isDark: false, toggleTheme: () => {}, setTheme: () => {} }}>
       {children}
     </ThemeContext.Provider>
   );
