@@ -29,10 +29,10 @@ export const FloatingDock: React.FC = () => {
     {
       type: 'item',
       id: 'bns',
-      label: 'BNS 2023 Directory',
+      label: 'Constitution & Laws',
       icon: Scale,
       action: () => navigate('/legal'),
-      isActive: location.pathname === '/legal'
+      isActive: location.pathname === '/legal' || location.pathname === '/constitution' || location.pathname === '/rights'
     },
     {
       type: 'item',
