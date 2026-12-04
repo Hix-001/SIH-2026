@@ -60,17 +60,17 @@ export const FeaturesSection: React.FC = () => {
                 <Scale className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold text-[#141413] mb-3 group-hover:text-[#0f1c3f] transition-colors">
-                BNS 2023 Statutory Mapping
+                Constitution, BNS & BNSS Mapping
               </h3>
               <p className="text-sm text-[#3d3d3a] leading-relaxed">
-                Auto-maps plain English, Hindi, or regional queries to exact Bharatiya Nyaya Sanhita (BNS 2023) sections, comparing them with legacy IPC sections for crystal clarity.
+                Auto-maps plain English or regional queries to Fundamental Rights, Bharatiya Nyaya Sanhita (BNS 2023), BNSS FIR procedures, and legacy IPC sections.
               </p>
             </div>
             <Link
               to="/legal"
               className="pt-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#0f1c3f] hover:text-[#8a5a00] group-hover:translate-x-1 transition-all"
             >
-              <span>Explore BNS directory</span>
+              <span>Explore Constitution & Laws</span>
               <ChevronRight className="w-4 h-4" />
             </Link>
           </motion.div>
@@ -149,10 +149,10 @@ export const FeaturesSection: React.FC = () => {
                 <span>Interactive Legal Directory</span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight">
-                BNS (2023) vs IPC Conversion Matrix
+                New Laws (BNS / BNSS / BSA) & Statutes Matrix
               </h3>
               <p className="text-xs sm:text-sm text-[#6c6a64] mt-1">
-                Search any old IPC section (e.g. 420, 406, 506) or offence to discover its newly codified BNS equivalent and penalties.
+                Search any legacy IPC/CrPC/IEA section (e.g. 420, 406, 154 Zero FIR, 65B, RTI) or offence to discover its codified equivalent and penalties.
               </p>
             </div>
 
@@ -162,7 +162,7 @@ export const FeaturesSection: React.FC = () => {
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search IPC 420, Cheating, BNS 316..."
+                placeholder="Search IPC 420, BNS 318, Zero FIR, RTI..."
                 className="w-full pl-11 pr-4 py-3 bg-white rounded-2xl border border-[#d4cbc0] focus:border-[#0f1c3f] focus:ring-2 focus:ring-[#0f1c3f]/10 focus:outline-none text-sm text-[#141413] placeholder-[#8e8b82] shadow-sm transition-all"
               />
             </div>
