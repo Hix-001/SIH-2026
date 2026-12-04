@@ -104,7 +104,7 @@ Vacation Date: 15th June 2026. Joint inspection done without damages. Landlord w
             Click to Browse or Drag & Drop Documents
           </div>
           <div className="text-[11px] text-[#6c6a64] mt-1">
-            Supports PDF, JPG, PNG (Prototype Demo Parser)
+            Supports PDF, JPG, PNG (Client-Side Document Parser)
           </div>
         </div>
       ) : (
