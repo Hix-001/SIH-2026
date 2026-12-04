@@ -10,7 +10,7 @@ import LegalDisclaimer from '../components/common/LegalDisclaimer';
 
 export const HomePage: React.FC = () => {
   return (
-    <>
+    <div className="bg-[#faf9f5]">
       <Helmet>
         <title>NyayaSetu | Citizen Legal Triage & Automated Rights Navigator</title>
         <meta
@@ -26,10 +26,10 @@ export const HomePage: React.FC = () => {
       <StatsSection />
       <CTASection />
 
-      <div className="container mx-auto px-4 sm:px-6 py-8">
+      <div className="container mx-auto px-4 sm:px-6 max-w-[1440px] py-8">
         <LegalDisclaimer />
       </div>
-    </>
+    </div>
   );
 };
 export default HomePage;
