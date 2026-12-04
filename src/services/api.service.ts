@@ -2,48 +2,48 @@ import axios from 'axios';
 import { LegalAnalysisRequest, LegalAnalysisResponse } from '../types/api.types';
 import { TriageResult } from '../types/legal.types';
 import { LegalTriageService } from './legal.service';
-import { GeminiLegalService } from './gemini.service';
+import { redactPII, redactTriageFormData } from '../utils/piiRedactor';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
 
 export class ApiService {
   /**
    * Submit legal triage query:
-   * 1. If Gemini API key is configured -> Uses live Google Gemini 1.5/2.0 Flash
-   * 2. If Backend is configured -> Uses FastAPI backend
-   * 3. Default fallback -> Uses built-in Smart Indian Judiciary Inference Engine
+   * 1. Redact all PII client-side prior to any network call.
+   * 2. Dispatch scrubbed payload to secure FastAPI backend proxy (which invokes Gemini if configured on server).
+   * 3. Fallback deterministically to built-in Client Statutory Inference Engine if offline or backend unavailable.
    */
   public static async analyzeLegalIssue(request: LegalAnalysisRequest): Promise<TriageResult> {
-    const geminiKey = import.meta.env.VITE_GEMINI_API_KEY;
+    const piiRedaction = redactPII(request.query);
+    const scrubbedRequest = redactTriageFormData(request);
 
-    // 1. Check Gemini Live API
-    if (geminiKey && geminiKey !== 'your_gemini_api_key_here' && geminiKey.trim().length > 0) {
-      try {
-        return await GeminiLegalService.analyzeWithGemini(request);
-      } catch (geminiError) {
-        console.warn('Gemini API call failed or timed out, falling back to local legal engine:', geminiError);
-      }
-    }
-
-    // 2. Check Backend Server (if mock engine not forced)
-    if (import.meta.env.VITE_USE_MOCK_ENGINE === 'false') {
+    // 1. Remote Backend Proxy (receives only PII-redacted text & metadata)
+    if (import.meta.env.VITE_USE_MOCK_ENGINE !== 'true') {
       try {
         const response = await axios.post<LegalAnalysisResponse>(
           `${API_BASE_URL}/legal/analyze`,
-          request,
-          { timeout: 8000 }
+          scrubbedRequest,
+          { timeout: 12000 }
         );
         if (response.data && response.data.data) {
-          return response.data.data;
+          return {
+            ...response.data.data,
+            originalQuery: request.query,
+            redactedQuery: piiRedaction.redactedText,
+            piiItemsFound: piiRedaction.entities.map((e) => ({
+              type: e.type === 'upi' ? 'bank_account' : e.type,
+              originalMasked: e.masked
+            }))
+          };
         }
       } catch (backendError) {
-        console.warn('Backend server not reachable, using local legal inference engine:', backendError);
+        console.warn('Backend proxy unavailable, using local statutory inference engine:', backendError);
       }
     }
 
-    // 3. High-fidelity built-in smart inference engine
-    await new Promise(resolve => setTimeout(resolve, 1400));
-    return await LegalTriageService.analyzeDispute(request);
+    // 2. Deterministic offline Client-Side Statutory Inference Engine
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    return LegalTriageService.analyzeDispute(request);
   }
 
   /**
@@ -51,7 +51,7 @@ export class ApiService {
    */
   public static async checkHealth(): Promise<boolean> {
     try {
-      const response = await axios.get(`${API_BASE_URL}/health`, { timeout: 2000 });
+      const response = await axios.get(`${API_BASE_URL}/health`, { timeout: 2500 });
       return response.status === 200;
     } catch {
       return false;
