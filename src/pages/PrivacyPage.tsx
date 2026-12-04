@@ -1,23 +1,23 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { ShieldCheck, Lock, EyeOff, ServerOff, CheckCircle2, FileCheck } from 'lucide-react';
+import { ShieldCheck, Lock, ServerOff, FileCheck } from 'lucide-react';
 import LegalDisclaimer from '../components/common/LegalDisclaimer';
 
 export const PrivacyPage: React.FC = () => {
   const privacyPillars = [
     {
       title: 'Zero-Knowledge Client-Side Scrubbing',
-      description: 'Your dispute text is processed locally inside your web browser. Sensitive identifiers such as Aadhaar (12-digit numbers), PAN cards, mobile phone numbers, UPI handles, and bank account numbers are scrubbed prior to any network activity.',
+      description: 'Your dispute text is processed locally inside your web browser. Sensitive identifiers such as Aadhaar (12-digit numbers), PAN cards, mobile phone numbers, UPI handles, and bank account numbers are scrubbed prior to any network transmission.',
       icon: ShieldCheck
     },
     {
-      title: 'Zero Data Retention Policy',
-      description: 'NyayaSetu does not maintain any persistent server databases of citizen dispute texts, names, or uploaded documents. Once you leave the triage session, your session memory is completely cleared.',
+      title: 'Client Session Ephemerality',
+      description: 'NyayaSetu avoids collecting unmasked citizen identities in application forms. In-browser PII redaction replaces sensitive strings before any external Gemini LLM or backend API dispatch.',
       icon: ServerOff
     },
     {
       title: 'Digital Personal Data Protection (DPDP) Act, 2023 Alignment',
-      description: 'Built to conform to the highest Indian digital privacy regulations under the DPDP Act 2023, minimizing personal data collection to absolute zero while delivering maximum legal utility.',
+      description: 'Designed around Indian digital data minimization principles under the DPDP Act 2023, sanitizing identity markers client-side while delivering statutory rights guidance.',
       icon: Lock
     }
   ];
@@ -32,36 +32,36 @@ export const PrivacyPage: React.FC = () => {
         />
       </Helmet>
 
-      <div className="min-h-screen py-12 bg-gradient-to-b from-[#f8f9fe] to-white dark:from-judiciary-950 dark:to-judiciary-900 transition-colors">
+      <div className="min-h-screen py-12 bg-[#faf9f5] text-[#141413]">
         <div className="container mx-auto px-4 sm:px-6 max-w-4xl space-y-10">
           <div className="text-center space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider border border-emerald-300 dark:border-emerald-800">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 font-mono text-[11px] font-bold uppercase tracking-wider border border-emerald-200">
               <ShieldCheck className="w-4 h-4" />
-              100% Confidential & Secure
+              <span>Privacy-First Architecture</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-judiciary-900 dark:text-white">
+            <h1 className="text-3xl sm:text-4xl font-bold text-[#141413] tracking-[-0.02em]">
               Citizen Privacy & PII Protection Guarantee
             </h1>
-            <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300">
-              How NyayaSetu protects your sensitive identity when seeking automated legal rights triage.
+            <p className="text-sm sm:text-base text-[#6c6a64]">
+              How NyayaSetu protects sensitive personal identifiers when delivering automated legal triage.
             </p>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-5">
             {privacyPillars.map((pillar, idx) => (
               <div
                 key={idx}
-                className="glass-card rounded-3xl p-6 sm:p-8 border border-gray-200 dark:border-judiciary-800 space-y-3"
+                className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e6dfd8] shadow-glass space-y-3"
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800/60 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0">
                     <pillar.icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-lg font-bold text-judiciary-900 dark:text-white">
+                  <h3 className="text-lg font-bold text-[#141413]">
                     {pillar.title}
                   </h3>
                 </div>
-                <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed pl-13">
+                <p className="text-sm text-[#3d3d3a] leading-relaxed sm:pl-14">
                   {pillar.description}
                 </p>
               </div>
@@ -69,45 +69,45 @@ export const PrivacyPage: React.FC = () => {
           </div>
 
           {/* Redacted Patterns Table */}
-          <div className="glass-card rounded-3xl p-6 sm:p-8 border border-gray-200 dark:border-judiciary-800 space-y-4">
-            <h3 className="text-base font-bold text-judiciary-900 dark:text-white flex items-center gap-2">
-              <FileCheck className="w-5 h-5 text-gold" />
-              Standard PII Entity Redaction Rules
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e6dfd8] shadow-glass space-y-4">
+            <h3 className="text-base font-bold text-[#141413] flex items-center gap-2">
+              <FileCheck className="w-5 h-5 text-[#a6720a]" />
+              <span>Standard PII Entity Redaction Rules</span>
             </h3>
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto rounded-2xl border border-[#e6dfd8]">
               <table className="w-full text-left text-xs">
-                <thead>
-                  <tr className="border-b border-gray-200 dark:border-judiciary-800 text-gray-500 dark:text-gray-400 font-bold uppercase">
-                    <th className="py-2.5 px-3">Identifier Type</th>
-                    <th className="py-2.5 px-3">Example Input</th>
-                    <th className="py-2.5 px-3">Scrubbed Output</th>
-                    <th className="py-2.5 px-3">Protection Method</th>
+                <thead className="bg-[#f5f0e8]">
+                  <tr className="border-b border-[#e6dfd8] text-[#6c6a64] font-mono font-bold uppercase">
+                    <th className="py-3 px-4">Identifier Type</th>
+                    <th className="py-3 px-4">Example Input</th>
+                    <th className="py-3 px-4">Scrubbed Output</th>
+                    <th className="py-3 px-4">Protection Method</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-judiciary-800/60 text-gray-700 dark:text-gray-300 font-mono">
+                <tbody className="divide-y divide-[#ebe6df] text-[#3d3d3a] font-mono bg-white">
                   <tr>
-                    <td className="py-2.5 px-3 font-semibold text-judiciary-900 dark:text-white">Aadhaar Card</td>
-                    <td className="py-2.5 px-3 text-red-500">4532 9876 1234</td>
-                    <td className="py-2.5 px-3 text-emerald-600 font-bold">[AADHAAR: XXXX-XXXX-1234]</td>
-                    <td className="py-2.5 px-3">Client-Side Masking</td>
+                    <td className="py-3 px-4 font-semibold text-[#141413]">Aadhaar Card</td>
+                    <td className="py-3 px-4 text-red-700">4532 9876 1234</td>
+                    <td className="py-3 px-4 text-emerald-700 font-bold">[AADHAAR_REDACTED: XXXX-XXXX-1234]</td>
+                    <td className="py-3 px-4 font-sans">Client-Side Masking</td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3 font-semibold text-judiciary-900 dark:text-white">PAN Number</td>
-                    <td className="py-2.5 px-3 text-red-500">ABCDE1234F</td>
-                    <td className="py-2.5 px-3 text-emerald-600 font-bold">[PAN: ABC****F]</td>
-                    <td className="py-2.5 px-3">Client-Side Masking</td>
+                    <td className="py-3 px-4 font-semibold text-[#141413]">PAN Number</td>
+                    <td className="py-3 px-4 text-red-700">ABCDE1234F</td>
+                    <td className="py-3 px-4 text-emerald-700 font-bold">[PAN_REDACTED: ABC****F]</td>
+                    <td className="py-3 px-4 font-sans">Client-Side Masking</td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3 font-semibold text-judiciary-900 dark:text-white">Mobile Phone</td>
-                    <td className="py-2.5 px-3 text-red-500">+91 9876543210</td>
-                    <td className="py-2.5 px-3 text-emerald-600 font-bold">[PHONE: +91 98****3210]</td>
-                    <td className="py-2.5 px-3">Client-Side Masking</td>
+                    <td className="py-3 px-4 font-semibold text-[#141413]">Mobile Phone</td>
+                    <td className="py-3 px-4 text-red-700">+91 9876543210</td>
+                    <td className="py-3 px-4 text-emerald-700 font-bold">[PHONE_REDACTED: +91 98****3210]</td>
+                    <td className="py-3 px-4 font-sans">Client-Side Masking</td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3 font-semibold text-judiciary-900 dark:text-white">UPI Virtual Handle</td>
-                    <td className="py-2.5 px-3 text-red-500">rahul@okhdfcbank</td>
-                    <td className="py-2.5 px-3 text-emerald-600 font-bold">[UPI: ra***@okhdfcbank]</td>
-                    <td className="py-2.5 px-3">Client-Side Masking</td>
+                    <td className="py-3 px-4 font-semibold text-[#141413]">UPI Virtual Handle</td>
+                    <td className="py-3 px-4 text-red-700">rahul@okhdfcbank</td>
+                    <td className="py-3 px-4 text-emerald-700 font-bold">[UPI_REDACTED: ra***@okhdfcbank]</td>
+                    <td className="py-3 px-4 font-sans">Client-Side Masking</td>
                   </tr>
                 </tbody>
               </table>
