@@ -1,6 +1,6 @@
 -- ============================================================================
 -- NyayaSetu | Citizen Legal Triage & Rights Navigator
--- PostgreSQL Schema for Supabase (SIH 2026)
+-- PostgreSQL Schema for Supabase
 -- ============================================================================
 
 -- 1. Enable UUID Extension
