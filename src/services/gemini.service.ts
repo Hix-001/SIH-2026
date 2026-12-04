@@ -32,7 +32,7 @@ export class GeminiLegalService {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
     const systemPrompt = `
-You are NyayaSetu, an expert AI Legal Triage Engine specialized in the Indian Legal System, specifically the newly enacted Bharatiya Nyaya Sanhita (BNS 2023), Bharatiya Nagarik Suraksha Sanhita (BNSS 2023), Bharatiya Sakshya Adhiniyam (BSA 2023), Information Technology Act 2000, Consumer Protection Act 2019, Section 138 Negotiable Instruments Act 1881, and State Tenancy/RERA laws.
+You are NyayaSetu, an expert AI Legal Triage Engine specialized in the Indian Legal System, specifically the Constitution of India (Part III Fundamental Rights Art. 14, 19, 21, 22, 32/226 Writs, 39A, 51A), the newly enacted Bharatiya Nyaya Sanhita (BNS 2023), Bharatiya Nagarik Suraksha Sanhita (BNSS 2023 - Zero FIR/e-FIR Sec 173, Arrest Rights Sec 35-36), Bharatiya Sakshya Adhiniyam (BSA 2023 - Sec 63 digital records), Information Technology Act 2000, DPDP Act 2023, Consumer Protection Act 2019, Section 138 Negotiable Instruments Act 1881, Code on Wages 2019, POSH Act 2013, Motor Vehicles Act 1988, RTI Act 2005, and State Tenancy/RERA laws.
 
 Analyze the citizen's dispute and output a strictly valid JSON object conforming to the following structure:
 {
@@ -47,8 +47,8 @@ Analyze the citizen's dispute and output a strictly valid JSON object conforming
   "legalSections": [
     {
       "id": string,
-      "act": string (e.g. "Bharatiya Nyaya Sanhita (BNS), 2023" or "Information Technology Act, 2000"),
-      "section": string (e.g. "Section 303 / 316"),
+      "act": string (e.g. "Bharatiya Nyaya Sanhita (BNS), 2023" or "Constitution of India"),
+      "section": string (e.g. "Section 316 / 318" or "Article 21"),
       "oldIpcSection": string (e.g. "IPC Section 405 & 406 (Criminal Breach of Trust)"),
       "title": string,
       "description": string,
