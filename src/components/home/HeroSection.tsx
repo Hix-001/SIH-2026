@@ -4,10 +4,12 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Scale, ShieldCheck, Globe, ArrowRight, Mic, Sparkles, AlertCircle, FileCheck, CheckCircle2 } from 'lucide-react';
 import { SAMPLE_SCENARIOS } from '../../utils/constants';
 import { useTriage } from '../../context/TriageContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const HeroSection: React.FC = () => {
   const navigate = useNavigate();
   const { updateFormField } = useTriage();
+  const { t } = useLanguage();
 
   const handleSelectPreset = (query: string, category: any) => {
     updateFormField('query', query);
@@ -76,7 +78,7 @@ export const HeroSection: React.FC = () => {
                   className="px-7 py-3.5 rounded-full bg-[#0f1c3f] hover:bg-[#1a2c5e] text-white font-semibold text-sm sm:text-base shadow-blue-glow transition-all flex items-center gap-2.5"
                 >
                   <Scale className="w-4 h-4 sm:w-5 sm:h-5 text-[#f5d76e]" />
-                  <span>Start Free Legal Triage</span>
+                  <span>{t('Start Free Legal Triage')}</span>
                   <ArrowRight className="w-4 h-4" />
                 </motion.button>
               </Link>
@@ -88,7 +90,7 @@ export const HeroSection: React.FC = () => {
                   className="px-6 py-3.5 rounded-full bg-white hover:bg-[#f5f0e8] text-[#141413] font-semibold text-sm sm:text-base border border-[#d4cbc0] shadow-sm transition-all flex items-center gap-2"
                 >
                   <Mic className="w-4 h-4 sm:w-5 sm:h-5 text-[#a6720a]" />
-                  <span>Voice Triage (Indic)</span>
+                  <span>{t('Voice Triage (Indic)')}</span>
                 </motion.button>
               </Link>
             </div>
