@@ -59,7 +59,7 @@ export const CATEGORY_METADATA: Record<LegalCategory, {
   property_landlord_dispute: {
     title: 'Landlord & Tenant Disputes',
     iconName: 'Building',
-    badgeColor: 'text-amber-700 bg-amber-100 border-amber-300 dark:bg-amber-950/60 dark:text-amber-300',
+    badgeColor: 'text-amber-800 bg-amber-50 border-amber-200',
     bgLight: 'bg-amber-50',
     description: 'Security deposit withholding, illegal eviction, arbitrary rent hikes, maintenance disputes.',
     samplePrompt: 'My landlord in Bengaluru is refusing to refund my security deposit of ₹75,000 even after I vacated 45 days ago with zero damages.'
@@ -67,7 +67,7 @@ export const CATEGORY_METADATA: Record<LegalCategory, {
   online_financial_fraud: {
     title: 'Online UPI & Cyber Fraud',
     iconName: 'ShieldAlert',
-    badgeColor: 'text-red-700 bg-red-100 border-red-300 dark:bg-red-950/60 dark:text-red-300',
+    badgeColor: 'text-red-700 bg-red-50 border-red-200',
     bgLight: 'bg-red-50',
     description: 'QR code scam, fake customer care, unauthorized debit, phishing, OLX payment scams.',
     samplePrompt: 'I received a call pretending to be electricity board staff. They made me scan a QR code to avoid power disconnection, and ₹35,000 was debited from my SBI account via UPI.'
@@ -75,7 +75,7 @@ export const CATEGORY_METADATA: Record<LegalCategory, {
   consumer_deficiency: {
     title: 'Consumer & E-Commerce Disputes',
     iconName: 'ShoppingBag',
-    badgeColor: 'text-blue-700 bg-blue-100 border-blue-300 dark:bg-blue-950/60 dark:text-blue-300',
+    badgeColor: 'text-blue-700 bg-blue-50 border-blue-200',
     bgLight: 'bg-blue-50',
     description: 'Defective electronics, refund rejection, flight cancellation denial, deceptive ads.',
     samplePrompt: 'Ordered a laptop worth ₹62,000 from an online platform. Received a duplicate box with a broken screen. The customer support refused replacement stating 7 days passed.'
@@ -83,7 +83,7 @@ export const CATEGORY_METADATA: Record<LegalCategory, {
   cyber_stalking_harassment: {
     title: 'Cyberstalking & Digital Harassment',
     iconName: 'EyeOff',
-    badgeColor: 'text-purple-700 bg-purple-100 border-purple-300 dark:bg-purple-950/60 dark:text-purple-300',
+    badgeColor: 'text-purple-700 bg-purple-50 border-purple-200',
     bgLight: 'bg-purple-50',
     description: 'Morphing photos, unsolicited messages, doxxing, non-consensual image sharing.',
     samplePrompt: 'An unknown person created fake Instagram and WhatsApp profiles using my contact number and pictures, sending threatening messages and demanding money.'
@@ -91,7 +91,7 @@ export const CATEGORY_METADATA: Record<LegalCategory, {
   cheque_bounce_financial: {
     title: 'Cheque Bounce & Debt Recovery',
     iconName: 'CreditCard',
-    badgeColor: 'text-emerald-700 bg-emerald-100 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300',
+    badgeColor: 'text-emerald-700 bg-emerald-50 border-emerald-200',
     bgLight: 'bg-emerald-50',
     description: 'Section 138 NI Act dishonor of cheque, unpaid freelance invoices, promissory note default.',
     samplePrompt: 'Client issued a cheque of ₹1,20,000 against completed freelance design work. The cheque bounced with remark "Funds Insufficient". Notice period is about to lapse.'
@@ -99,7 +99,7 @@ export const CATEGORY_METADATA: Record<LegalCategory, {
   employment_workplace: {
     title: 'Workplace & Salary Issues',
     iconName: 'Briefcase',
-    badgeColor: 'text-indigo-700 bg-indigo-100 border-indigo-300 dark:bg-indigo-950/60 dark:text-indigo-300',
+    badgeColor: 'text-indigo-700 bg-indigo-50 border-indigo-200',
     bgLight: 'bg-indigo-50',
     description: 'Unpaid wages, abrupt termination without notice, POSH harassment, PF withholding.',
     samplePrompt: 'My previous employer has withheld 2 months of pending salary (₹90,000) and experience certificate after I served my full 30 days notice period.'
@@ -107,7 +107,7 @@ export const CATEGORY_METADATA: Record<LegalCategory, {
   motor_accident_insurance: {
     title: 'Motor Accident & Insurance Claims',
     iconName: 'Car',
-    badgeColor: 'text-cyan-700 bg-cyan-100 border-cyan-300 dark:bg-cyan-950/60 dark:text-cyan-300',
+    badgeColor: 'text-cyan-700 bg-cyan-50 border-cyan-200',
     bgLight: 'bg-cyan-50',
     description: 'MACT claims, vehicle damage repudiation by insurer, hit and run compensation.',
     samplePrompt: 'My health insurance claim of ₹1,40,000 for emergency surgery was rejected citing non-disclosure of existing minor allergy, which is completely unjustified.'
@@ -115,7 +115,7 @@ export const CATEGORY_METADATA: Record<LegalCategory, {
   general_civil_criminal: {
     title: 'General Civil / Criminal Infringement',
     iconName: 'Scale',
-    badgeColor: 'text-gray-700 bg-gray-100 border-gray-300 dark:bg-gray-800 dark:text-gray-200',
+    badgeColor: 'text-gray-700 bg-gray-100 border-gray-300',
     bgLight: 'bg-gray-50',
     description: 'Criminal intimidation, public nuisance, property boundary encroachment, defamation.',
     samplePrompt: 'Neighbor has built a temporary construction blocking my legal driveway access and verbally abused my family with threats of violence when questioned.'
